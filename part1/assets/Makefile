@@ -9,7 +9,7 @@ build:
 test:
 	"$(PYB)" --no-venvs run_unit_tests
 coverage:
-	"$(PYTHON)" -m pytest ../../tests/part1/test_assets.py ../../tests/part1/test_service_errors.py -k assets --cov=part1 --cov=common --cov-report=term-missing
+	"$(PYTHON)" ../../scripts/service_coverage.py assets
 package:
 	"$(PYB)" --no-venvs package
 clean:

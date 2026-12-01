@@ -30,6 +30,9 @@ def seed_database(path,count,password):
     connection.execute('INSERT INTO users(id,full_name,username,email,password_hash,department,role,created_date) VALUES(1,?,?,?,?,?,?,?)',
         ('Profiling Administrator','profileadmin','profileadmin@example.test',generate_password_hash(password),
          'Lab','Security Administrator',stamp))
+    connection.executemany('INSERT INTO users(id,full_name,username,email,password_hash,department,role,created_date) VALUES(?,?,?,?,?,?,?,?)',
+        ((i,f'Fixture User {i}',f'fixture{i}',f'fixture{i}@example.test','not-a-login-hash',
+          'Lab','Regular Employee/User',stamp) for i in range(2,count+1)))
     connection.executemany('INSERT INTO assets VALUES(?,?,?,?,?,?,?,?,?,?)',
         ((i,f'Profile asset {i}','Server',f'192.0.2.{i%254+1}','Linux',1,'Lab','Local','High','Active') for i in range(1,count+1)))
     connection.executemany('INSERT INTO threats VALUES(?,?,?,?,?,?,?)',
@@ -133,6 +136,12 @@ def main():
         import inspect
         view=app.view_functions[app.url_map.bind('localhost').match(endpoint,method='GET')[0]]
         lines=LineProfiler(inspect.unwrap(view))
+        if args.service in ('users','logs','notifications'):
+            module=importlib.import_module('part2.'+args.service)
+            method={'users':module.UserService.list_users if args.service=='users' else None,
+                    'logs':module.LogService.list if args.service=='logs' else None,
+                    'notifications':module.NotificationService.list_for_user if args.service=='notifications' else None}[args.service]
+            lines.add_function(method)
         if hasattr(rt,'rows_as_dicts'):lines.add_function(rt.rows_as_dicts)
         lines.runcall(workload);lines.dump_stats(str(out/'lines.lprof'))
         text=io.StringIO();lines.print_stats(stream=text)

@@ -15,13 +15,14 @@ The original report remains `docs/Common Sprint 1 Report.docx`; verify it with
 - Actual Postman evidence for applicable 400, 401, 403, 404, 500 and 503 responses, with safe messages.
 - Three distinct additional enhancements per student, clearly mapped to owned services.
 
-## Owners and proposed enhancements
+## Owners and selected enhancements
 
-The following selections keep infrastructure small. They are proposals until
-their implementation and evidence are recorded; existing Sprint I functionality
-does not count as an enhancement.
+The selections below extend the existing implementation. Implementation and
+automated integration checks have been completed locally; final report evidence
+and the teammates' own pushes remain separate completion steps. Existing Sprint I
+functionality does not count as a new enhancement.
 
-| Student | Existing services | Three proposed enhancements |
+| Student | Existing services | Three selected enhancements |
 |---|---|---|
 | Khalil Ayoub | assets, threats, vulnerabilities | Database indexing with query plans/measurements; configurable rate limiting; analyst-owned saved investigations/favorites |
 | Talia Semaan | users, logs, notifications | Secure configuration with a demonstrated credential rotation procedure beyond the existing environment variable; health/readiness checks with healthy/unhealthy states; API versioning with compatible earlier routes |
@@ -30,8 +31,9 @@ does not count as an enhancement.
 Khalil's three build directories are `part1/assets`, `part1/threats` and
 `part1/vulnerabilities`. They contain build/deployment configurations, not copies
 of the service code. All still use the existing `part1/app.py` implementation.
-The shared Dockerfile currently runs the unchanged Part 2/3 dependencies; their
-individual build/test/deployment work remains a separate student-owned phase.
+Part 2 and Part 3 now also have service-specific configuration directories, using
+their original modules. Their owned changes must be pushed from their accounts
+before the final shared Compose configuration and report are published.
 
 ## Evidence and report
 
