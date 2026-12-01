@@ -1,0 +1,5 @@
+pytest==9.2.0
+pytest-cov==7.1.0
+pybuilder==0.13.25
+line-profiler==5.1.0
+memory-profiler==0.61.0

@@ -1,0 +1,250 @@
+name: security-sprint2
+
+x-environment: &environment
+  SERVICE_SECRET: ${SERVICE_SECRET:?Run python scripts/create_local_env.py first}
+  PROJECT_DB: /data/project.db
+  USERS_BASE_URL: http://users:5001
+  LOGS_BASE_URL: http://logs:5005
+  NOTIFICATIONS_BASE_URL: http://notifications:5008
+  ASSETS_BASE_URL: http://assets:5002
+  THREATS_BASE_URL: http://threats:5004
+  VULNERABILITIES_BASE_URL: http://vulnerabilities:5007
+  INCIDENTS_BASE_URL: http://incidents:5003
+  REPORTS_BASE_URL: http://reports:5006
+  PLAYBOOKS_BASE_URL: http://playbooks:5009
+
+services:
+  users:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-users:local
+    command: ["users"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5001), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      logs:
+        condition: service_healthy
+
+  logs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-logs:local
+    command: ["logs"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5005:5005"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5005), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  notifications:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-notifications:local
+    command: ["notifications"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5008:5008"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5008), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+
+  assets:
+    build:
+      context: .
+      dockerfile: part1/assets/Dockerfile
+    image: security-sprint2-assets:local
+    command: ["assets"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5002:5002"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5002), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+      notifications:
+        condition: service_healthy
+
+  threats:
+    build:
+      context: .
+      dockerfile: part1/threats/Dockerfile
+    image: security-sprint2-threats:local
+    command: ["threats"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5004:5004"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5004), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+      notifications:
+        condition: service_healthy
+
+  vulnerabilities:
+    build:
+      context: .
+      dockerfile: part1/vulnerabilities/Dockerfile
+    image: security-sprint2-vulnerabilities:local
+    command: ["vulnerabilities"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5007:5007"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5007), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      assets:
+        condition: service_healthy
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+      notifications:
+        condition: service_healthy
+
+  incidents:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-incidents:local
+    command: ["incidents"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5003:5003"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5003), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      assets:
+        condition: service_healthy
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+      notifications:
+        condition: service_healthy
+
+  reports:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-reports:local
+    command: ["reports"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5006:5006"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5006), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      users:
+        condition: service_healthy
+      assets:
+        condition: service_healthy
+      incidents:
+        condition: service_healthy
+      threats:
+        condition: service_healthy
+      vulnerabilities:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+
+  playbooks:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: security-sprint2-playbooks:local
+    command: ["playbooks"]
+    environment: *environment
+    ports:
+      - "127.0.0.1:5009:5009"
+    volumes:
+      - project-data:/data
+    networks: [security]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 5009), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    depends_on:
+      users:
+        condition: service_healthy
+      logs:
+        condition: service_healthy
+
+volumes:
+  project-data:
+
+networks:
+  security:

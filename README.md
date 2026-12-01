@@ -2,6 +2,18 @@
 
 Python, Flask and SQLite backend for reporting, investigating and responding to security incidents. Services communicate through HTTP APIs and enforce role-based permissions.
 
+## Sprint II development
+
+Sprint II continues this project on branch `sprint2`; `sprint1-final` preserves
+the original submission. See [setup](docs/sprint2/SETUP.md) and
+[service ownership and requirements](docs/sprint2/PLAN.md). Verify the untouched
+Sprint I report with `python scripts/check_sprint1_baseline.py`.
+
+Sprint II Moodle delivery is separate files, submitted once by one team member,
+not the three-person ZIP layout used for the Sprint I archive. The original
+Sprint I report must remain unchanged. Required execution and Git-history
+screenshots belong inside the new Sprint II report with captions/explanations.
+
 ## Responsibilities
 
 | Member | Services | Branch |

@@ -1,4 +1,10 @@
 .venv/
+.venv-sprint2/
+.pytest_cache/
+.coverage*
+htmlcov/
+.pybuilder/
+**/target/
 .tools/
 __pycache__/
 *.pyc

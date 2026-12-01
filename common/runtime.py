@@ -22,6 +22,9 @@ LEVELS = ('Low', 'Medium', 'High', 'Critical')
 LOGIN_SUCCESS_ACTION = 'login_succeeded'
 LOGIN_FAILURE_ACTION = 'login_failed'
 MAX_SQLITE_INTEGER = 2**63 - 1
+SERVICE_PARTS = {'users': 'part2', 'logs': 'part2', 'notifications': 'part2',
+                 'assets': 'part1', 'threats': 'part1', 'vulnerabilities': 'part1',
+                 'incidents': 'part3', 'reports': 'part3', 'playbooks': 'part3'}
 
 
 def now():
@@ -34,10 +37,12 @@ def prefix(part):
 
 
 def url(service, path=''):
-    part = {'users':'part2','logs':'part2','notifications':'part2',
-            'assets':'part1','threats':'part1','vulnerabilities':'part1',
-            'incidents':'part3','reports':'part3','playbooks':'part3'}[service]
-    return f"http://127.0.0.1:{CONFIG['ports'][service]}{prefix(part)}{path}"
+    # Containers resolve Compose service names; local runs retain Sprint I URLs.
+    part = SERVICE_PARTS[service]
+    base = os.environ.get(f'{service.upper()}_BASE_URL',
+                          f"http://127.0.0.1:{CONFIG['ports'][service]}").rstrip('/')
+    suffix = '/' + path.lstrip('/') if path else ''
+    return f'{base}{prefix(part)}{suffix}'
 
 
 class APIError(Exception):
