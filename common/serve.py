@@ -9,10 +9,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('service', choices=SERVICE_PARTS)
     parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--port', type=int, help='Optional isolated test/profiling port')
     args = parser.parse_args()
     module = importlib.import_module(SERVICE_PARTS[args.service] + '.app')
     app = module.create_app(args.service)
-    app.run(host=args.host, port=CONFIG['ports'][args.service], debug=False)
+    app.run(host=args.host, port=args.port or CONFIG['ports'][args.service], debug=False)
 
 
 if __name__ == '__main__':

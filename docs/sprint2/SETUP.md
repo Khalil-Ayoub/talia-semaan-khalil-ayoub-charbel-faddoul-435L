@@ -65,3 +65,19 @@ Run the original and new tests together with `python -m pytest -q`. The original
 integration test starts all nine real applications over local HTTP and therefore
 needs permission to use local sockets in restricted execution environments.
 Run `python scripts/check_sprint1_baseline.py` before commits and delivery.
+
+## Repeatable profiling
+
+```text
+python scripts/profile_service.py assets --records 5000 --repeats 5 --trials 5 --output target/profiles/assets-before
+```
+
+Repeat with a new output directory after optimization and with each service name.
+Never overwrite the before measurements. Run comparisons sequentially, with the
+same record/request/trial counts and workload script. The tool seeds a disposable
+database, starts real identity/logging dependencies in separate processes, obtains
+a token through real password login, and profiles the target's actual Flask route.
+It records cProfile, line_profiler and memory_profiler outputs plus source hashes.
+The memory measurement covers the foreground target/harness process and excludes
+dependency child processes. Dependency network time remains part of request time.
+This is a controlled local workload, not a production load test.
