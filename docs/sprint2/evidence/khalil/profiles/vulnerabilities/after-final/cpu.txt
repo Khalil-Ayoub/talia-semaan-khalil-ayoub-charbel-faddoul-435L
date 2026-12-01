@@ -1,0 +1,48 @@
+         29547 function calls (29457 primitive calls) in 0.283 seconds
+
+   Ordered by: cumulative time
+   List reduced from 669 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.283    0.283 profile_service.py:117(workload)
+        5    0.000    0.000    0.282    0.056 test.py:1163(get)
+        5    0.000    0.000    0.282    0.056 testing.py:204(open)
+        5    0.000    0.000    0.281    0.056 test.py:1062(open)
+        5    0.000    0.000    0.280    0.056 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.279    0.056 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.279    0.056 app.py:1529(__call__)
+        5    0.000    0.000    0.279    0.056 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.276    0.055 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.276    0.055 app.py:879(dispatch_request)
+        5    0.000    0.000    0.275    0.055 runtime.py:130(wrapped)
+        5    0.006    0.001    0.197    0.039 app.py:145(all_records)
+        5    0.000    0.000    0.100    0.020 runtime.py:183(rows_as_dicts)
+        5    0.096    0.019    0.096    0.019 runtime.py:190(<listcomp>)
+        5    0.000    0.000    0.092    0.018 runtime.py:195(ok)
+        5    0.000    0.000    0.091    0.018 __init__.py:138(jsonify)
+        5    0.003    0.001    0.091    0.018 provider.py:189(response)
+       10    0.002    0.000    0.086    0.009 __init__.py:183(dumps)
+        5    0.000    0.000    0.086    0.017 provider.py:166(dumps)
+       10    0.000    0.000    0.084    0.008 encoder.py:183(encode)
+       10    0.082    0.008    0.082    0.008 encoder.py:205(iterencode)
+        5    0.000    0.000    0.077    0.015 runtime.py:108(call)
+        5    0.000    0.000    0.077    0.015 api.py:24(request)
+        5    0.000    0.000    0.076    0.015 sessions.py:557(request)
+        5    0.000    0.000    0.064    0.013 sessions.py:752(send)
+        5    0.000    0.000    0.063    0.013 adapters.py:634(send)
+        5    0.000    0.000    0.060    0.012 connectionpool.py:598(urlopen)
+        5    0.000    0.000    0.059    0.012 connectionpool.py:383(_make_request)
+        5    0.000    0.000    0.048    0.010 connection.py:491(request)
+       10    0.000    0.000    0.047    0.005 client.py:967(send)
+        5    0.000    0.000    0.046    0.009 client.py:1266(endheaders)
+        5    0.000    0.000    0.046    0.009 client.py:1028(_send_output)
+        5    0.000    0.000    0.046    0.009 connection.py:397(connect)
+        5    0.000    0.000    0.046    0.009 connection.py:233(_new_conn)
+        5    0.000    0.000    0.046    0.009 connection.py:27(create_connection)
+        5    0.045    0.009    0.045    0.009 {method 'connect' of '_socket.socket' objects}
+        5    0.000    0.000    0.012    0.002 connection.py:607(getresponse)
+        5    0.000    0.000    0.011    0.002 client.py:1330(getresponse)
+        5    0.000    0.000    0.010    0.002 client.py:311(begin)
+        5    0.000    0.000    0.009    0.002 client.py:278(_read_status)
+
+

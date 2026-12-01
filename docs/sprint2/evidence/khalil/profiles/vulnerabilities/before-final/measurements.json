@@ -1,0 +1,43 @@
+{
+  "service": "vulnerabilities",
+  "owner": "Khalil Ayoub",
+  "date_utc": "2026-12-01T18:14:56.603464+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "records_per_fixture_table": 5000,
+  "requests_per_trial": 5,
+  "trials_seconds": [
+    0.3594888000006904,
+    0.36354369999753544,
+    0.35167619999992894,
+    0.3835113999994064,
+    0.3662006999984442,
+    0.37896379999801866,
+    0.42115629999898374,
+    0.38006689999747323,
+    0.36693150000064634,
+    0.38167930000054184,
+    0.49738559999968857,
+    0.4357397999992827,
+    0.39036249999844586,
+    0.3561657999998715,
+    0.35936149999906775
+  ],
+  "median_seconds": 0.37896379999801866,
+  "response_bytes_per_trial": 7058545,
+  "memory_peak_mib": 59.7265625,
+  "memory_increase_mib": 5.32421875,
+  "endpoint": "/khalil-ayoub/vulnerabilities",
+  "dependencies": "Separate real HTTP service processes; real password login",
+  "memory_scope": "Foreground target service/harness RSS; dependency child processes excluded",
+  "workload_sha256": "d885df753cc9c5f839ce1175458fe3c9a5679f292b9c606313c6f0cb8a06674a",
+  "source_sha256": {
+    "common/runtime.py": "e02badd4d780777307b354b8014f33a985b9ed615d5ddfe89aa222c5b981c09a",
+    "part1/app.py": "2562fae5ab35e67837b84553dcf6dd713b910f8f7cf29036dad6556831f78ac9"
+  },
+  "tools": {
+    "Flask": "3.1.3",
+    "requests": "2.34.2",
+    "line-profiler": "5.1.0",
+    "memory-profiler": "0.61.0"
+  }
+}

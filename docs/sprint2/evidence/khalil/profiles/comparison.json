@@ -1,0 +1,40 @@
+{
+  "owner": "Khalil Ayoub",
+  "date": "2026-12-01",
+  "workload": "5,000 records in each target service, 5 requests/trial, 15 sequential trials after warm-up; real identity/logging HTTP dependencies",
+  "limitations": [
+    "Single Windows workstation; observed medians are not production capacity guarantees.",
+    "The foreground Flask service/test harness is measured; dependency child-process RSS is excluded.",
+    "Memory and end-to-end timing are reported even when they do not improve.",
+    "Earlier short exploratory runs were noisy; the matched 15-trial protocol is used for this comparison."
+  ],
+  "services": {
+    "assets": {
+      "before_batch_seconds": 0.3538979000004474,
+      "after_batch_seconds": 0.32855259999996633,
+      "observed_median_reduction_percent": 7.161754845238989,
+      "before_peak_mib": 57.43359375,
+      "after_peak_mib": 58.96875,
+      "before_memory_increase_mib": 5.0,
+      "after_memory_increase_mib": 6.296875
+    },
+    "threats": {
+      "before_batch_seconds": 0.28288090000205557,
+      "after_batch_seconds": 0.24375009999857866,
+      "observed_median_reduction_percent": 13.832959384388468,
+      "before_peak_mib": 58.2734375,
+      "after_peak_mib": 57.38671875,
+      "before_memory_increase_mib": 5.31640625,
+      "after_memory_increase_mib": 5.22265625
+    },
+    "vulnerabilities": {
+      "before_batch_seconds": 0.37896379999801866,
+      "after_batch_seconds": 0.2889054999977816,
+      "observed_median_reduction_percent": 23.764354273602894,
+      "before_peak_mib": 59.7265625,
+      "after_peak_mib": 58.4921875,
+      "before_memory_increase_mib": 5.32421875,
+      "after_memory_increase_mib": 3.8046875
+    }
+  }
+}

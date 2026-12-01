@@ -9,7 +9,7 @@ from flask import g, request
 
 from common.runtime import (ADMIN, ANALYST, AUDITOR, CONFIG, LEVELS, APIError,
     audit, body, call, choice, db, fetch, make_app, now, ok, positive_id,
-    prefix, protected, text, internal_only)
+    prefix, protected, text, internal_only, rows_as_dicts)
 
 ASSET_TYPES = ('Server', 'Workstation', 'Database', 'Application', 'Network Device', 'Cloud Resource')
 ASSET_STATUS = ('Active', 'Inactive', 'Under Maintenance')
@@ -106,6 +106,8 @@ class ResourceService:
     def __init__(self, service):
         self.service = service
         self.app = make_app(service)
+        # JSON object order is not part of the API; avoid sorting every row's keys.
+        self.app.json.sort_keys = False
         self.register()
 
     def register(self):
@@ -143,7 +145,7 @@ class ResourceService:
         @app.get(base)
         @protected(*list_roles)
         def all_records():
-            return ok([dict(row) for row in db().execute(f'SELECT * FROM {service} ORDER BY id')])
+            return ok(rows_as_dicts(f'SELECT * FROM {service} ORDER BY id'))
 
         @app.get(base + '/search')
         @protected(*read_roles)
@@ -170,7 +172,7 @@ class ResourceService:
             query = f'SELECT * FROM {service}'
             if clauses:
                 query += ' WHERE ' + ' AND '.join(clauses)
-            return ok([dict(row) for row in db().execute(query + ' ORDER BY id', values)])
+            return ok(rows_as_dicts(query + ' ORDER BY id', values))
 
         @app.get(base + '/<int:record_id>')
         @protected(*read_roles)

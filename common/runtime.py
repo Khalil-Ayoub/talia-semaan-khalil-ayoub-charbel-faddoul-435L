@@ -180,5 +180,17 @@ def fetch(table, record_id):
     return dict(row)
 
 
+def rows_as_dicts(query, parameters=()):
+    """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+    cursor = db().cursor()
+    cursor.row_factory = None
+    try:
+        cursor.execute(query, parameters)
+        columns = tuple(column[0] for column in cursor.description)
+        return [dict(zip(columns, row)) for row in cursor]
+    finally:
+        cursor.close()
+
+
 def ok(data, code=200):
     return jsonify(status='success', data=data), code

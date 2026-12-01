@@ -1,0 +1,13 @@
+Timer unit: 1e-07 s
+
+Total time: 0.281324 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part1\app.py
+Function: ResourceService.register.<locals>.all_records at line 143
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   143                                                   @app.get(base)
+   144                                                   @protected(*list_roles)
+   145                                                   def all_records():
+   146         5    2813241.0 562648.2    100.0              return ok([dict(row) for row in db().execute(f'SELECT * FROM {service} ORDER BY id')])
+

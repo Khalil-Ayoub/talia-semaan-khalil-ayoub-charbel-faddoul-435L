@@ -1,0 +1,30 @@
+Timer unit: 1e-07 s
+
+Total time: 0.151043 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part1\app.py
+Function: ResourceService.register.<locals>.all_records at line 145
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   145                                                   @app.get(base)
+   146                                                   @protected(*list_roles)
+   147                                                   def all_records():
+   148         5    1510431.0 302086.2    100.0              return ok(rows_as_dicts(f'SELECT * FROM {service} ORDER BY id'))
+
+Total time: 0.0794979 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 183
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   183                                           def rows_as_dicts(query, parameters=()):
+   184                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   185         5      20096.0   4019.2      2.5      cursor = db().cursor()
+   186         5         16.0      3.2      0.0      cursor.row_factory = None
+   187         5          8.0      1.6      0.0      try:
+   188         5      14910.0   2982.0      1.9          cursor.execute(query, parameters)
+   189         5        373.0     74.6      0.0          columns = tuple(column[0] for column in cursor.description)
+   190         5     759468.0 151893.6     95.5          return [dict(zip(columns, row)) for row in cursor]
+   191                                               finally:
+   192         5        108.0     21.6      0.0          cursor.close()
+
