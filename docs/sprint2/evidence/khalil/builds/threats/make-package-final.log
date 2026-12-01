@@ -1,0 +1,28 @@
+mingw32-make: Entering directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/threats'
+"../../.venv-sprint2/Scripts/pyb.exe" --no-venvs package
+.................                                                        [100%]
+17 passed, 23 deselected in 4.18s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:39:39
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building khalil-ayoub-threats version 2.0.0
+[INFO]  Executing build in c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\threats
+[INFO]  Going to execute task package
+[INFO]  Building distribution in d:eece435l-sprint2-tools\builds\threats\dist\khalil-ayoub-threats-2.0.0
+[INFO]  Copying scripts to d:eece435l-sprint2-tools\builds\threats\dist\khalil-ayoub-threats-2.0.0\scripts
+Packaged: d:eece435l-sprint2-tools\builds\threats\threats-sprint2.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: khalil-ayoub-threats
+             Version: 2.0.0
+      Base directory: c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\threats
+        Environments: 
+               Tasks: prepare [81 ms] compile_sources [6 ms] run_unit_tests [5765 ms] package [18 ms]
+Build finished at 2026-12-01 20:39:45
+Build took 6 seconds (6350 ms)
+mingw32-make: Leaving directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/threats'

@@ -1,0 +1,407 @@
+Command: docker compose up -d --build --wait --wait-timeout 120
+ Image security-sprint2-reports:local Building 
+ Image security-sprint2-logs:local Building 
+ Image security-sprint2-incidents:local Building 
+ Image security-sprint2-notifications:local Building 
+ Image security-sprint2-users:local Building 
+ Image security-sprint2-vulnerabilities:local Building 
+ Image security-sprint2-playbooks:local Building 
+ Image security-sprint2-threats:local Building 
+ Image security-sprint2-assets:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.67kB done
+#1 DONE 0.0s
+
+#2 [notifications internal] load build definition from Dockerfile
+#2 transferring dockerfile: 476B 0.1s done
+#2 DONE 0.1s
+
+#3 [assets internal] load build definition from Dockerfile
+#3 transferring dockerfile: 469B 0.0s done
+#3 DONE 0.2s
+
+#4 [incidents internal] load build definition from Dockerfile
+#4 transferring dockerfile: 472B 0.0s done
+#4 DONE 0.2s
+
+#5 [playbooks internal] load build definition from Dockerfile
+#5 transferring dockerfile: 472B 0.0s done
+#5 DONE 0.2s
+
+#6 [playbooks internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#6 ...
+
+#7 [vulnerabilities internal] load build definition from Dockerfile
+#7 transferring dockerfile: 478B 0.0s done
+#7 DONE 0.3s
+
+#8 [logs internal] load build definition from Dockerfile
+#8 transferring dockerfile: 467B 0.0s done
+#8 DONE 0.3s
+
+#9 [reports internal] load build definition from Dockerfile
+#9 transferring dockerfile: 470B 0.0s done
+#9 DONE 0.3s
+
+#10 [users internal] load build definition from Dockerfile
+#10 transferring dockerfile: 468B 0.0s done
+#10 DONE 0.3s
+
+#11 [threats internal] load build definition from Dockerfile
+#11 transferring dockerfile: 470B 0.0s done
+#11 DONE 0.3s
+
+#6 [reports internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#6 DONE 1.4s
+
+#12 [logs internal] load .dockerignore
+#12 transferring context: 187B 0.0s done
+#12 DONE 0.1s
+
+#13 [users internal] load build context
+#13 DONE 0.0s
+
+#14 [assets internal] load build context
+#14 DONE 0.0s
+
+#15 [playbooks internal] load build context
+#15 DONE 0.0s
+
+#16 [threats 1/8] FROM docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+#16 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.1s done
+#16 resolve docker.io/library/python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1 0.1s done
+#16 DONE 0.1s
+
+#15 [incidents internal] load build context
+#15 transferring context: 42.60kB 0.1s done
+#15 transferring context: 42.60kB 0.1s done
+#15 DONE 0.1s
+
+#13 [users internal] load build context
+#13 transferring context: 74.67kB 0.1s done
+#13 DONE 0.1s
+
+#17 [playbooks 2/8] WORKDIR /app
+#17 CACHED
+
+#18 [playbooks 3/8] COPY requirements.txt .
+#18 CACHED
+
+#19 [incidents 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#20 [playbooks 5/8] COPY common ./common
+#20 ...
+
+#19 [notifications 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#20 [notifications 5/8] COPY common ./common
+#20 DONE 0.2s
+
+#19 [vulnerabilities 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#14 [threats internal] load build context
+#14 transferring context: 43.64kB 0.1s done
+#14 DONE 0.3s
+
+#21 [vulnerabilities 3/8] COPY requirements.txt .
+#21 CACHED
+
+#22 [vulnerabilities 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#22 CACHED
+
+#23 [vulnerabilities 5/8] COPY common ./common
+#23 CACHED
+
+#24 [logs 3/8] COPY requirements.txt .
+#24 CACHED
+
+#25 [logs 5/8] COPY common ./common
+#25 CACHED
+
+#17 [vulnerabilities 2/8] WORKDIR /app
+#17 CACHED
+
+#26 [logs 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#26 CACHED
+
+#27 [vulnerabilities 6/8] COPY part1 ./part1
+#27 DONE 0.2s
+
+#28 [users 6/8] COPY part2 ./part2
+#28 DONE 0.3s
+
+#29 [logs 7/8] COPY team_config.json .
+#29 ...
+
+#30 [incidents 6/8] COPY part3 ./part3
+#30 DONE 0.3s
+
+#29 [notifications 7/8] COPY team_config.json .
+#29 DONE 0.3s
+
+#31 [threats 7/8] COPY team_config.json .
+#31 DONE 0.3s
+
+#32 [playbooks 7/8] COPY team_config.json .
+#32 DONE 0.3s
+
+#33 [reports 8/8] RUN mkdir /data && chown 10001:10001 /data
+#33 DONE 0.7s
+
+#34 [logs 8/8] RUN mkdir /data && chown 10001:10001 /data
+#34 DONE 0.7s
+
+#35 [notifications] exporting to image
+#35 exporting layers
+#35 ...
+
+#36 [threats 8/8] RUN mkdir /data && chown 10001:10001 /data
+#36 DONE 0.8s
+
+#37 [assets] exporting to image
+#37 exporting layers 1.9s done
+#37 exporting manifest sha256:b6e7c0bc3db911fcfc7d11ecf5c4451bf2e81f4be2633eecc554c9dd07e12b03
+#37 exporting manifest sha256:b6e7c0bc3db911fcfc7d11ecf5c4451bf2e81f4be2633eecc554c9dd07e12b03 0.4s done
+#37 exporting config sha256:5088acf2193d791310f2db4e2b46abc990790ab4afa299913818fe77b9f42ee2
+#37 exporting config sha256:5088acf2193d791310f2db4e2b46abc990790ab4afa299913818fe77b9f42ee2 0.4s done
+#37 exporting attestation manifest sha256:0873b6ab4da90bcf57b150d4f0a1f85c8c3d16cdb04e64774e6a416e4037639c
+#37 exporting attestation manifest sha256:0873b6ab4da90bcf57b150d4f0a1f85c8c3d16cdb04e64774e6a416e4037639c 0.7s done
+#37 exporting manifest list sha256:9fb28fccf5453b6efbaf15a8f073b94ba3238f0c5a84b09d06d1c7f7d053a745
+#37 exporting manifest list sha256:9fb28fccf5453b6efbaf15a8f073b94ba3238f0c5a84b09d06d1c7f7d053a745 0.2s done
+#37 naming to docker.io/library/security-sprint2-assets:local
+#37 naming to docker.io/library/security-sprint2-assets:local 0.1s done
+#37 unpacking to docker.io/library/security-sprint2-assets:local
+#37 ...
+
+#38 [playbooks] exporting to image
+#38 exporting layers 2.0s done
+#38 exporting manifest sha256:45de86a6d4ee257c1e8a3b382b41388ef569bb5f2d1a80072267a27abdf4023b 0.2s done
+#38 exporting config sha256:0a05875a90c32cb004becf4c0a08a89a40e6c26fd06cfffb4bc1ac69cacda2a4 0.4s done
+#38 exporting attestation manifest sha256:fed0f151a4771c7b0a0da677699e4a15627f8b5bf137275f03bf95f547fefc0f 0.8s done
+#38 exporting manifest list sha256:529da388a6e9213e1ed14d4c3f5469c3ae40cae424f442c304d68a3a4e825230 0.2s done
+#38 naming to docker.io/library/security-sprint2-playbooks:local 0.2s done
+#38 unpacking to docker.io/library/security-sprint2-playbooks:local 1.1s done
+#38 DONE 5.3s
+
+#37 [assets] exporting to image
+#37 unpacking to docker.io/library/security-sprint2-assets:local 1.0s done
+#37 ...
+
+#35 [notifications] exporting to image
+#35 exporting layers 2.0s done
+#35 exporting manifest sha256:23e20ce65f4680ddf273f33c483348c26df8ddcd14b725d26128ed7652c2bfe0 0.4s done
+#35 exporting config sha256:bc6257fa10f63b750d8efb983a35340dd6cae7c63801259ebd234e4cb9456029 0.4s done
+#35 exporting attestation manifest sha256:f8de5997c112890da318e6f80b903a48dc6f07eec158cb4ca3c90b0c1ff5dc26 0.7s done
+#35 exporting manifest list sha256:d00b14598daf7f18ac781463e89c7a4cc14217d8d5ac60b57ee23388a1040605 0.3s done
+#35 naming to docker.io/library/security-sprint2-notifications:local 0.1s done
+#35 unpacking to docker.io/library/security-sprint2-notifications:local 1.0s done
+#35 ...
+
+#39 [incidents] exporting to image
+#39 exporting layers 2.0s done
+#39 exporting manifest sha256:e86dfa9d66ffb99abf9a25c3eb231677d766cf812129323d748f45b7455ec24a 0.3s done
+#39 exporting config sha256:3987a3c15909fc8ec67119f5853048ac772670254b16f01b8df7e52d56e0b16e 0.4s done
+#39 exporting attestation manifest sha256:0f8981edbdded51cf7d074dd4587d756772a82171faa0959ba0a4ac04605c776 0.7s done
+#39 exporting manifest list sha256:fa635053eefed3d7bfd620e7dae9323fa22ff80f9d8986d2abe48d26746927a9 0.3s done
+#39 naming to docker.io/library/security-sprint2-incidents:local 0.1s done
+#39 unpacking to docker.io/library/security-sprint2-incidents:local 1.0s done
+#39 DONE 5.3s
+
+#40 [reports] exporting to image
+#40 exporting layers 2.0s done
+#40 exporting manifest sha256:2caa6ff46a0037b646b1de1b69638c76b22bea7f069b5f8fef10946a9ec43a24 0.4s done
+#40 exporting config sha256:4cc76eb0dd03f430c4211d1197e162b7b5e952d57600091eddce332f886393ce 0.4s done
+#40 exporting attestation manifest sha256:46d60de9c91952148ceb18b3bdf8fb60347495efb18d1d60debd380a45917378 0.7s done
+#40 exporting manifest list sha256:f6802a4fb30ccc2c2b77753c1e11ba67c90113778027b12966a0d84e28a69f58 0.2s done
+#40 naming to docker.io/library/security-sprint2-reports:local 0.1s done
+#40 unpacking to docker.io/library/security-sprint2-reports:local 1.0s done
+#40 DONE 5.3s
+
+#41 [users] exporting to image
+#41 exporting layers 1.9s done
+#41 exporting manifest sha256:ee6c952625a7cff06e1fb271da5d8b1f1c8314c3e279f90b1be29817dc8964a3 0.5s done
+#41 exporting config sha256:aab3c7f5bd4c09e9b84b447bd5ef45324fdd53d28dbb705f663eef5cf91aec03 0.4s done
+#41 exporting attestation manifest sha256:dcc7a61c0d2b6fa2064f5f949a2061bdc986bed48f4b48d1d1a8b75587dca636 0.6s done
+#41 exporting manifest list sha256:ef806cab060a72f3cccd8b5c45fdda7e19cb092abb95228e261c242e68528a4c 0.3s done
+#41 naming to docker.io/library/security-sprint2-users:local 0.0s done
+#41 unpacking to docker.io/library/security-sprint2-users:local 1.0s done
+#41 DONE 5.3s
+
+#35 [notifications] exporting to image
+#35 DONE 5.3s
+
+#37 [assets] exporting to image
+#37 DONE 5.2s
+
+#42 [threats] exporting to image
+#42 exporting layers 1.9s done
+#42 exporting manifest sha256:28bb20c24de5c7cc03d9243f063b37010d0d882bf69711c735dfe67b7cb48d57 0.4s done
+#42 exporting config sha256:b5123cacd2fc72747afa2a8fbb7ed2902703794ff09caf07d870188c818c6f92 0.5s done
+#42 exporting attestation manifest sha256:c6cb3adcac4fcdb6b66b23b6f989590465627b42cc39b61175696c6d60a3abc4 0.6s done
+#42 exporting manifest list sha256:40ada661f9cf990fdb6743f4a9e44e71f6e6d61b87ff17d7cfdb42c5320bff71 0.3s done
+#42 naming to docker.io/library/security-sprint2-threats:local 0.0s done
+#42 unpacking to docker.io/library/security-sprint2-threats:local 1.0s done
+#42 DONE 5.3s
+
+#43 [vulnerabilities] exporting to image
+#43 exporting layers 1.9s done
+#43 exporting manifest sha256:b6e62677af44cb98ddb67a3febb9439443b19c94dadd2481582c00b3e787effa 0.5s done
+#43 exporting config sha256:659ceb39c6ad88cce1a93959e58354fbd1712ee8f206d52f978361b50195ba15 0.4s done
+#43 exporting attestation manifest sha256:cc7def1f8c180642cb22f523dc4943b3542b4e90a354a32e9d17bd2716cbec02 0.6s done
+#43 exporting manifest list sha256:3ab41a309508ea3ae0ab1710ef7596df1d70f14b70e5aa1f7240fee2f004ccaf 0.2s done
+#43 naming to docker.io/library/security-sprint2-vulnerabilities:local 0.1s done
+#43 unpacking to docker.io/library/security-sprint2-vulnerabilities:local 1.0s done
+#43 DONE 5.3s
+
+#44 [logs] exporting to image
+#44 exporting layers 1.9s done
+#44 exporting manifest sha256:81c3ef1cec51728801702b1114e234b20a10781fefea0efc4097862ed8a4e62b 0.5s done
+#44 exporting config sha256:ef1799ebef854e1a261b40d7e9ff0034bf502c66c695918572aeaa56dc22508e 0.5s done
+#44 exporting attestation manifest sha256:28a64a53d2e359c267364b5467cc30485ca8b08b925a982f2c6919bce4cd81a2 0.5s done
+#44 exporting manifest list sha256:eecc620945251a6f9f3bd7c699a4f50de96e8a8f29b7c41283aba611c69456c8 0.3s done
+#44 naming to docker.io/library/security-sprint2-logs:local 0.1s done
+#44 unpacking to docker.io/library/security-sprint2-logs:local 1.0s done
+#44 DONE 5.4s
+
+#45 [playbooks] resolving provenance for metadata file
+#45 DONE 1.2s
+
+#46 [users] resolving provenance for metadata file
+#46 DONE 0.9s
+
+#47 [assets] resolving provenance for metadata file
+#47 DONE 0.8s
+
+#48 [incidents] resolving provenance for metadata file
+#48 DONE 1.2s
+
+#49 [threats] resolving provenance for metadata file
+#49 DONE 0.1s
+
+#50 [reports] resolving provenance for metadata file
+#50 DONE 1.0s
+
+#51 [vulnerabilities] resolving provenance for metadata file
+#51 DONE 0.4s
+
+#52 [notifications] resolving provenance for metadata file
+#52 DONE 0.6s
+
+#53 [logs] resolving provenance for metadata file
+#53 DONE 0.2s
+ Image security-sprint2-logs:local Built 
+ Image security-sprint2-users:local Built 
+ Image security-sprint2-notifications:local Built 
+ Image security-sprint2-incidents:local Built 
+ Image security-sprint2-assets:local Built 
+ Image security-sprint2-vulnerabilities:local Built 
+ Image security-sprint2-playbooks:local Built 
+ Image security-sprint2-threats:local Built 
+ Image security-sprint2-reports:local Built 
+ Container security-sprint2-logs-1 Recreate 
+ Container security-sprint2-logs-1 Recreated 
+ Container security-sprint2-users-1 Recreate 
+ Container security-sprint2-users-1 Recreated 
+ Container security-sprint2-notifications-1 Recreate 
+ Container security-sprint2-playbooks-1 Recreate 
+ Container security-sprint2-notifications-1 Recreated 
+ Container security-sprint2-threats-1 Recreate 
+ Container security-sprint2-assets-1 Recreate 
+ Container security-sprint2-playbooks-1 Recreated 
+ Container security-sprint2-assets-1 Recreated 
+ Container security-sprint2-vulnerabilities-1 Recreate 
+ Container security-sprint2-incidents-1 Recreate 
+ Container security-sprint2-threats-1 Recreated 
+ Container security-sprint2-incidents-1 Recreated 
+ Container security-sprint2-vulnerabilities-1 Recreated 
+ Container security-sprint2-reports-1 Recreate 
+ Container security-sprint2-reports-1 Recreated 
+ Container security-sprint2-logs-1 Starting 
+ Container security-sprint2-logs-1 Started 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-users-1 Starting 
+ Container security-sprint2-users-1 Started 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-playbooks-1 Starting 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-notifications-1 Starting 
+ Container security-sprint2-playbooks-1 Started 
+ Container security-sprint2-notifications-1 Started 
+ Container security-sprint2-notifications-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-notifications-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-notifications-1 Healthy 
+ Container security-sprint2-notifications-1 Healthy 
+ Container security-sprint2-assets-1 Starting 
+ Container security-sprint2-threats-1 Starting 
+ Container security-sprint2-assets-1 Started 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-assets-1 Waiting 
+ Container security-sprint2-notifications-1 Waiting 
+ Container security-sprint2-assets-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-notifications-1 Waiting 
+ Container security-sprint2-threats-1 Started 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-notifications-1 Healthy 
+ Container security-sprint2-notifications-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-assets-1 Healthy 
+ Container security-sprint2-incidents-1 Starting 
+ Container security-sprint2-assets-1 Healthy 
+ Container security-sprint2-vulnerabilities-1 Starting 
+ Container security-sprint2-incidents-1 Started 
+ Container security-sprint2-vulnerabilities-1 Started 
+ Container security-sprint2-incidents-1 Waiting 
+ Container security-sprint2-threats-1 Waiting 
+ Container security-sprint2-vulnerabilities-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-assets-1 Waiting 
+ Container security-sprint2-threats-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-assets-1 Healthy 
+ Container security-sprint2-incidents-1 Healthy 
+ Container security-sprint2-vulnerabilities-1 Healthy 
+ Container security-sprint2-reports-1 Starting 
+ Container security-sprint2-reports-1 Started 
+ Container security-sprint2-reports-1 Waiting 
+ Container security-sprint2-assets-1 Waiting 
+ Container security-sprint2-users-1 Waiting 
+ Container security-sprint2-vulnerabilities-1 Waiting 
+ Container security-sprint2-incidents-1 Waiting 
+ Container security-sprint2-playbooks-1 Waiting 
+ Container security-sprint2-notifications-1 Waiting 
+ Container security-sprint2-threats-1 Waiting 
+ Container security-sprint2-logs-1 Waiting 
+ Container security-sprint2-users-1 Healthy 
+ Container security-sprint2-logs-1 Healthy 
+ Container security-sprint2-threats-1 Healthy 
+ Container security-sprint2-assets-1 Healthy 
+ Container security-sprint2-notifications-1 Healthy 
+ Container security-sprint2-incidents-1 Healthy 
+ Container security-sprint2-playbooks-1 Healthy 
+ Container security-sprint2-vulnerabilities-1 Healthy 
+ Container security-sprint2-reports-1 Healthy 

@@ -1,0 +1,28 @@
+mingw32-make: Entering directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/vulnerabilities'
+"../../.venv-sprint2/Scripts/pyb.exe" --no-venvs package
+....................                                                     [100%]
+20 passed, 23 deselected in 5.04s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:39:46
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building khalil-ayoub-vulnerabilities version 2.0.0
+[INFO]  Executing build in c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\vulnerabilities
+[INFO]  Going to execute task package
+[INFO]  Building distribution in d:eece435l-sprint2-tools\builds\vulnerabilities\dist\khalil-ayoub-vulnerabilities-2.0.0
+[INFO]  Copying scripts to d:eece435l-sprint2-tools\builds\vulnerabilities\dist\khalil-ayoub-vulnerabilities-2.0.0\scripts
+Packaged: d:eece435l-sprint2-tools\builds\vulnerabilities\vulnerabilities-sprint2.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: khalil-ayoub-vulnerabilities
+             Version: 2.0.0
+      Base directory: c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\vulnerabilities
+        Environments: 
+               Tasks: prepare [287 ms] compile_sources [36 ms] run_unit_tests [6407 ms] package [17 ms]
+Build finished at 2026-12-01 20:39:53
+Build took 7 seconds (7621 ms)
+mingw32-make: Leaving directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/vulnerabilities'

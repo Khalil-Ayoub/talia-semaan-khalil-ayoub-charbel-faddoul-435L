@@ -1,0 +1,28 @@
+mingw32-make: Entering directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/assets'
+"../../.venv-sprint2/Scripts/pyb.exe" --no-venvs package
+..................                                                       [100%]
+18 passed, 23 deselected in 3.72s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:39:32
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building khalil-ayoub-assets version 2.0.0
+[INFO]  Executing build in c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\assets
+[INFO]  Going to execute task package
+[INFO]  Building distribution in d:eece435l-sprint2-tools\builds\assets\dist\khalil-ayoub-assets-2.0.0
+[INFO]  Copying scripts to d:eece435l-sprint2-tools\builds\assets\dist\khalil-ayoub-assets-2.0.0\scripts
+Packaged: d:eece435l-sprint2-tools\builds\assets\assets-sprint2.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: khalil-ayoub-assets
+             Version: 2.0.0
+      Base directory: c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part1\assets
+        Environments: 
+               Tasks: prepare [78 ms] compile_sources [15 ms] run_unit_tests [5290 ms] package [21 ms]
+Build finished at 2026-12-01 20:39:38
+Build took 6 seconds (6085 ms)
+mingw32-make: Leaving directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part1/assets'

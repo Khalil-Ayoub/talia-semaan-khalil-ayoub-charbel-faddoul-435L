@@ -1,0 +1,65 @@
+[
+  {
+    "service": "assets",
+    "percent": 85.4066985645933,
+    "covered_lines": 357,
+    "statements": 418,
+    "missing_lines": 61
+  },
+  {
+    "service": "threats",
+    "percent": 80.622009569378,
+    "covered_lines": 337,
+    "statements": 418,
+    "missing_lines": 81
+  },
+  {
+    "service": "vulnerabilities",
+    "percent": 82.05741626794259,
+    "covered_lines": 343,
+    "statements": 418,
+    "missing_lines": 75
+  },
+  {
+    "service": "users",
+    "percent": 65.17027863777089,
+    "covered_lines": 421,
+    "statements": 646,
+    "missing_lines": 225
+  },
+  {
+    "service": "logs",
+    "percent": 67.95774647887323,
+    "covered_lines": 386,
+    "statements": 568,
+    "missing_lines": 182
+  },
+  {
+    "service": "notifications",
+    "percent": 65.42207792207792,
+    "covered_lines": 403,
+    "statements": 616,
+    "missing_lines": 213
+  },
+  {
+    "service": "incidents",
+    "percent": 89.93055555555556,
+    "covered_lines": 259,
+    "statements": 288,
+    "missing_lines": 29
+  },
+  {
+    "service": "reports",
+    "percent": 81.71091445427729,
+    "covered_lines": 277,
+    "statements": 339,
+    "missing_lines": 62
+  },
+  {
+    "service": "playbooks",
+    "percent": 90.0,
+    "covered_lines": 270,
+    "statements": 300,
+    "missing_lines": 30
+  }
+]

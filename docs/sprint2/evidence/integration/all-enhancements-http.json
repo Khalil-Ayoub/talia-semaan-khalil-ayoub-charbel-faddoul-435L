@@ -1,0 +1,2016 @@
+{
+  "source": "Actual integrated Docker APIs, not Postman screenshot evidence",
+  "records": [
+    {
+      "service": "users",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/talia-semaan/users/register",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "full_name": "Sprint II Demo Employee",
+          "username": "s2employee_76c1a11d",
+          "email": "employee-76c1a11d@example.test",
+          "department": "Lab",
+          "role": "Regular Employee/User",
+          "account_status": "Active",
+          "created_date": "2026-12-01T18:41:41Z",
+          "last_login_date": null
+        }
+      }
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "asset_name": "Sprint II Docker asset 76c1a11d",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": null,
+          "owner_id": 4,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active"
+        }
+      }
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "threat_type": "Domain",
+          "threat_value": "check-76c1a11d.example.test",
+          "description": "Disposable container verification",
+          "severity": "High",
+          "source": "Local container check",
+          "date_added": "2026-12-01T18:41:41.903001+00:00"
+        }
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "title": "Container fixture",
+          "description": "Disposable verification",
+          "cve_identifier": "CVE-2026-54321",
+          "cvss_score": 8.0,
+          "severity": "High",
+          "asset_id": 3,
+          "discovery_source": "Local container check",
+          "status": "Open",
+          "creation_date": "2026-12-01T18:41:42.003838+00:00",
+          "resolution_date": null
+        }
+      }
+    },
+    {
+      "service": "incidents",
+      "method": "POST",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "title": "Container fixture",
+          "description": "Disposable verification",
+          "category": "Unauthorized access",
+          "severity": "High",
+          "reporter_id": 4,
+          "asset_id": 3,
+          "assigned_analyst_id": null,
+          "status": "Open",
+          "creation_date": "2026-12-01T18:41:42.077594+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      }
+    },
+    {
+      "service": "playbooks",
+      "method": "POST",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "name": "Container check",
+          "description": "Disposable verification",
+          "incident_category": "Unauthorized access",
+          "severity": "High",
+          "created_by": 1,
+          "creation_date": "2026-12-01T18:41:42.183557+00:00",
+          "actions": []
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/users",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "full_name": "Sprint II Demo Administrator",
+            "username": "sprint2admin",
+            "email": "sprint2admin@example.test",
+            "department": "Lab",
+            "role": "Security Administrator",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:57:51Z",
+            "last_login_date": "2026-12-01T18:41:41Z"
+          },
+          {
+            "id": 2,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_0250929b",
+            "email": "employee-0250929b@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:05Z",
+            "last_login_date": "2026-12-01T17:58:05Z"
+          },
+          {
+            "id": 3,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_4739bf9f",
+            "email": "employee-4739bf9f@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:28Z",
+            "last_login_date": "2026-12-01T17:58:28Z"
+          },
+          {
+            "id": 4,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_76c1a11d",
+            "email": "employee-76c1a11d@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:41:41Z",
+            "last_login_date": "2026-12-01T18:41:41Z"
+          }
+        ]
+      }
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/logs",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 39,
+            "user_id": 1,
+            "action": "playbooks:create requested",
+            "description": "Create playbook; validated request, not a completion record",
+            "timestamp": "2026-12-01T18:41:42Z",
+            "severity": "Information",
+            "related_service": "playbooks"
+          },
+          {
+            "id": 38,
+            "user_id": 1,
+            "action": "incidents:create requested",
+            "description": "Create incident; validated request, not a completion record",
+            "timestamp": "2026-12-01T18:41:42Z",
+            "severity": "Information",
+            "related_service": "incidents"
+          },
+          {
+            "id": 37,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 4 requested",
+            "timestamp": "2026-12-01T18:41:42Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 36,
+            "user_id": 1,
+            "action": "vulnerabilities:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T18:41:42Z",
+            "severity": "Information",
+            "related_service": "vulnerabilities"
+          },
+          {
+            "id": 35,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 1 requested",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 34,
+            "user_id": 1,
+            "action": "threats:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 33,
+            "user_id": 1,
+            "action": "assets:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "assets"
+          },
+          {
+            "id": 32,
+            "user_id": 4,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 31,
+            "user_id": 1,
+            "action": "user_creation_requested",
+            "description": "Account creation requested for username s2employee_76c1a11d",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 30,
+            "user_id": 1,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T18:41:41Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 29,
+            "user_id": 1,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T18:02:17Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 28,
+            "user_id": 3,
+            "action": "Unauthorized access",
+            "description": "Role does not permit this operation",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "vulnerabilities"
+          },
+          {
+            "id": 27,
+            "user_id": null,
+            "action": "Unauthorized access",
+            "description": "Missing authentication token",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "vulnerabilities"
+          },
+          {
+            "id": 26,
+            "user_id": 3,
+            "action": "Unauthorized access",
+            "description": "Role does not permit this operation",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "threats"
+          },
+          {
+            "id": 25,
+            "user_id": null,
+            "action": "Unauthorized access",
+            "description": "Missing authentication token",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "threats"
+          },
+          {
+            "id": 24,
+            "user_id": 3,
+            "action": "Unauthorized access",
+            "description": "Role does not permit this operation",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "assets"
+          },
+          {
+            "id": 23,
+            "user_id": null,
+            "action": "Unauthorized access",
+            "description": "Missing authentication token",
+            "timestamp": "2026-12-01T17:58:29Z",
+            "severity": "Warning",
+            "related_service": "assets"
+          },
+          {
+            "id": 22,
+            "user_id": 1,
+            "action": "playbooks:create requested",
+            "description": "Create playbook; validated request, not a completion record",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "playbooks"
+          },
+          {
+            "id": 21,
+            "user_id": 1,
+            "action": "incidents:create requested",
+            "description": "Create incident; validated request, not a completion record",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "incidents"
+          },
+          {
+            "id": 20,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 3 requested",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 19,
+            "user_id": 1,
+            "action": "vulnerabilities:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "vulnerabilities"
+          },
+          {
+            "id": 18,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 1 requested",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 17,
+            "user_id": 1,
+            "action": "threats:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 16,
+            "user_id": 1,
+            "action": "assets:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "assets"
+          },
+          {
+            "id": 15,
+            "user_id": 3,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 14,
+            "user_id": 1,
+            "action": "user_creation_requested",
+            "description": "Account creation requested for username s2employee_4739bf9f",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 13,
+            "user_id": 1,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T17:58:28Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 12,
+            "user_id": 1,
+            "action": "playbooks:create requested",
+            "description": "Create playbook; validated request, not a completion record",
+            "timestamp": "2026-12-01T17:58:06Z",
+            "severity": "Information",
+            "related_service": "playbooks"
+          },
+          {
+            "id": 11,
+            "user_id": 1,
+            "action": "incidents:create requested",
+            "description": "Create incident; validated request, not a completion record",
+            "timestamp": "2026-12-01T17:58:06Z",
+            "severity": "Information",
+            "related_service": "incidents"
+          },
+          {
+            "id": 10,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 2 requested",
+            "timestamp": "2026-12-01T17:58:06Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 9,
+            "user_id": 1,
+            "action": "vulnerabilities:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:06Z",
+            "severity": "Information",
+            "related_service": "vulnerabilities"
+          },
+          {
+            "id": 8,
+            "user_id": null,
+            "action": "notification_creation_requested",
+            "description": "Notification creation for user 1 requested",
+            "timestamp": "2026-12-01T17:58:06Z",
+            "severity": "Information",
+            "related_service": "notifications"
+          },
+          {
+            "id": 7,
+            "user_id": 1,
+            "action": "threats:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:05Z",
+            "severity": "Information",
+            "related_service": "threats"
+          },
+          {
+            "id": 6,
+            "user_id": 1,
+            "action": "assets:create requested",
+            "description": "Validated create request",
+            "timestamp": "2026-12-01T17:58:05Z",
+            "severity": "Information",
+            "related_service": "assets"
+          },
+          {
+            "id": 5,
+            "user_id": 2,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T17:58:05Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 4,
+            "user_id": 1,
+            "action": "user_creation_requested",
+            "description": "Account creation requested for username s2employee_0250929b",
+            "timestamp": "2026-12-01T17:58:05Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 3,
+            "user_id": 1,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T17:58:05Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 2,
+            "user_id": 1,
+            "action": "login_succeeded",
+            "description": "Successful user login",
+            "timestamp": "2026-12-01T17:57:51Z",
+            "severity": "Information",
+            "related_service": "users"
+          },
+          {
+            "id": 1,
+            "user_id": null,
+            "action": "bootstrap_admin_requested",
+            "description": "Initial administrator account creation requested",
+            "timestamp": "2026-12-01T17:57:51Z",
+            "severity": "Information",
+            "related_service": "users"
+          }
+        ]
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/notifications/user/1",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 5,
+            "user_id": 1,
+            "title": "New threats record",
+            "message": "threats record 3 was created",
+            "notification_type": "Threat Alert",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-01T18:41:41Z",
+            "read_date": null
+          },
+          {
+            "id": 3,
+            "user_id": 1,
+            "title": "New threats record",
+            "message": "threats record 2 was created",
+            "notification_type": "Threat Alert",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-01T17:58:28Z",
+            "read_date": null
+          },
+          {
+            "id": 1,
+            "user_id": 1,
+            "title": "New threats record",
+            "message": "threats record 1 was created",
+            "notification_type": "Threat Alert",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-01T17:58:05Z",
+            "read_date": null
+          }
+        ]
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/summary",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "users": 4,
+          "assets": 3,
+          "incidents": 3,
+          "threats": 3,
+          "open_incidents": 3,
+          "critical_threats": 0,
+          "recent_activity": [
+            {
+              "id": 39,
+              "user_id": 1,
+              "action": "playbooks:create requested",
+              "description": "Create playbook; validated request, not a completion record",
+              "timestamp": "2026-12-01T18:41:42Z",
+              "severity": "Information",
+              "related_service": "playbooks"
+            },
+            {
+              "id": 38,
+              "user_id": 1,
+              "action": "incidents:create requested",
+              "description": "Create incident; validated request, not a completion record",
+              "timestamp": "2026-12-01T18:41:42Z",
+              "severity": "Information",
+              "related_service": "incidents"
+            },
+            {
+              "id": 37,
+              "user_id": null,
+              "action": "notification_creation_requested",
+              "description": "Notification creation for user 4 requested",
+              "timestamp": "2026-12-01T18:41:42Z",
+              "severity": "Information",
+              "related_service": "notifications"
+            },
+            {
+              "id": 36,
+              "user_id": 1,
+              "action": "vulnerabilities:create requested",
+              "description": "Validated create request",
+              "timestamp": "2026-12-01T18:41:42Z",
+              "severity": "Information",
+              "related_service": "vulnerabilities"
+            },
+            {
+              "id": 35,
+              "user_id": null,
+              "action": "notification_creation_requested",
+              "description": "Notification creation for user 1 requested",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "notifications"
+            },
+            {
+              "id": 34,
+              "user_id": 1,
+              "action": "threats:create requested",
+              "description": "Validated create request",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "threats"
+            },
+            {
+              "id": 33,
+              "user_id": 1,
+              "action": "assets:create requested",
+              "description": "Validated create request",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "assets"
+            },
+            {
+              "id": 32,
+              "user_id": 4,
+              "action": "login_succeeded",
+              "description": "Successful user login",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "users"
+            },
+            {
+              "id": 31,
+              "user_id": 1,
+              "action": "user_creation_requested",
+              "description": "Account creation requested for username s2employee_76c1a11d",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "users"
+            },
+            {
+              "id": 30,
+              "user_id": 1,
+              "action": "login_succeeded",
+              "description": "Successful user login",
+              "timestamp": "2026-12-01T18:41:41Z",
+              "severity": "Information",
+              "related_service": "users"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "A non-empty JSON object is required"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Authentication required"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/999999",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Record not found"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "A non-empty JSON object is required"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Authentication required"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/999999",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Record not found"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "A non-empty JSON object is required"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Authentication required"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/999999",
+      "status": 404,
+      "response": {
+        "status": "error",
+        "message": "Record not found"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 500,
+      "response": {
+        "status": "error",
+        "message": "Internal server error"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "users service is unavailable"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "users service is unavailable"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "users service is unavailable"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/3",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "asset_name": "Sprint II Docker asset 76c1a11d",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": null,
+          "owner_id": 4,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active",
+          "related_incident_ids": [
+            3
+          ],
+          "related_vulnerability_ids": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/talia-semaan/users/register",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "full_name": "Demo Analyst",
+          "username": "analyst_86b32c06",
+          "email": "analyst-86b32c06@example.test",
+          "department": "Lab",
+          "role": "Security Analyst",
+          "account_status": "Active",
+          "created_date": "2026-12-01T18:42:14Z",
+          "last_login_date": null
+        }
+      }
+    },
+    {
+      "service": "incidents",
+      "method": "GET",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "category": "Unauthorized access",
+            "severity": "High",
+            "reporter_id": 2,
+            "asset_id": 1,
+            "assigned_analyst_id": null,
+            "status": "Open",
+            "creation_date": "2026-12-01T17:58:06.185595+00:00",
+            "resolution_date": null
+          },
+          {
+            "id": 2,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "category": "Unauthorized access",
+            "severity": "High",
+            "reporter_id": 3,
+            "asset_id": 2,
+            "assigned_analyst_id": null,
+            "status": "Open",
+            "creation_date": "2026-12-01T17:58:28.762617+00:00",
+            "resolution_date": null
+          },
+          {
+            "id": 3,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "category": "Unauthorized access",
+            "severity": "High",
+            "reporter_id": 4,
+            "asset_id": 3,
+            "assigned_analyst_id": null,
+            "status": "Open",
+            "creation_date": "2026-12-01T18:41:42.077594+00:00",
+            "resolution_date": null
+          }
+        ]
+      }
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/3/assign",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "title": "Container fixture",
+          "description": "Disposable verification",
+          "category": "Unauthorized access",
+          "severity": "High",
+          "reporter_id": 4,
+          "asset_id": 3,
+          "assigned_analyst_id": 5,
+          "status": "Open",
+          "creation_date": "2026-12-01T18:41:42.077594+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "asset_name": "Sprint II Docker asset 0250929b",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.20",
+            "operating_system": null,
+            "owner_id": 2,
+            "department": "Lab",
+            "location": null,
+            "criticality_level": "High",
+            "status": "Active"
+          },
+          {
+            "id": 2,
+            "asset_name": "Sprint II Docker asset 4739bf9f",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.20",
+            "operating_system": null,
+            "owner_id": 3,
+            "department": "Lab",
+            "location": null,
+            "criticality_level": "High",
+            "status": "Active"
+          },
+          {
+            "id": 3,
+            "asset_name": "Sprint II Docker asset 76c1a11d",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.20",
+            "operating_system": null,
+            "owner_id": 4,
+            "department": "Lab",
+            "location": null,
+            "criticality_level": "High",
+            "status": "Active"
+          }
+        ]
+      }
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/3/favorite",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite saved"
+        }
+      }
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/3/favorite",
+      "status": 409,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/favorites",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 3,
+            "asset_name": "Sprint II Docker asset 76c1a11d",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.20",
+            "operating_system": null,
+            "owner_id": 4,
+            "department": "Lab",
+            "location": null,
+            "criticality_level": "High",
+            "status": "Active",
+            "saved_at": "2026-12-01T18:42:15.077788+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "service": "assets",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/3/favorite",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite removed"
+        }
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "threat_type": "Domain",
+            "threat_value": "check-0250929b.example.test",
+            "description": "Disposable container verification",
+            "severity": "High",
+            "source": "Local container check",
+            "date_added": "2026-12-01T17:58:05.972504+00:00"
+          },
+          {
+            "id": 2,
+            "threat_type": "Domain",
+            "threat_value": "check-4739bf9f.example.test",
+            "description": "Disposable container verification",
+            "severity": "High",
+            "source": "Local container check",
+            "date_added": "2026-12-01T17:58:28.601558+00:00"
+          },
+          {
+            "id": 3,
+            "threat_type": "Domain",
+            "threat_value": "check-76c1a11d.example.test",
+            "description": "Disposable container verification",
+            "severity": "High",
+            "source": "Local container check",
+            "date_added": "2026-12-01T18:41:41.903001+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/3/favorite",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite saved"
+        }
+      }
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/3/favorite",
+      "status": 409,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      }
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/favorites",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 3,
+            "threat_type": "Domain",
+            "threat_value": "check-76c1a11d.example.test",
+            "description": "Disposable container verification",
+            "severity": "High",
+            "source": "Local container check",
+            "date_added": "2026-12-01T18:41:41.903001+00:00",
+            "saved_at": "2026-12-01T18:42:15.190651+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "service": "threats",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/3/favorite",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite removed"
+        }
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "cve_identifier": "CVE-2026-54321",
+            "cvss_score": 8.0,
+            "severity": "High",
+            "asset_id": 1,
+            "discovery_source": "Local container check",
+            "status": "Open",
+            "creation_date": "2026-12-01T17:58:06.101972+00:00",
+            "resolution_date": null
+          },
+          {
+            "id": 2,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "cve_identifier": "CVE-2026-54321",
+            "cvss_score": 8.0,
+            "severity": "High",
+            "asset_id": 2,
+            "discovery_source": "Local container check",
+            "status": "Open",
+            "creation_date": "2026-12-01T17:58:28.708215+00:00",
+            "resolution_date": null
+          },
+          {
+            "id": 3,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "cve_identifier": "CVE-2026-54321",
+            "cvss_score": 8.0,
+            "severity": "High",
+            "asset_id": 3,
+            "discovery_source": "Local container check",
+            "status": "Open",
+            "creation_date": "2026-12-01T18:41:42.003838+00:00",
+            "resolution_date": null
+          }
+        ]
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/3/favorite",
+      "status": 201,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite saved"
+        }
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/3/favorite",
+      "status": 409,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/favorites",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 3,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "cve_identifier": "CVE-2026-54321",
+            "cvss_score": 8.0,
+            "severity": "High",
+            "asset_id": 3,
+            "discovery_source": "Local container check",
+            "status": "Open",
+            "creation_date": "2026-12-01T18:41:42.003838+00:00",
+            "resolution_date": null,
+            "saved_at": "2026-12-01T18:42:15.292455+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/3/favorite",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 3,
+          "message": "Favorite removed"
+        }
+      }
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "status": 429,
+      "response": {
+        "status": "error",
+        "message": "Create request limit exceeded; retry later"
+      },
+      "retry_after": "60"
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/analytics",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "incidents_by_utc_day": {
+            "2026-12-01": 3
+          },
+          "incidents_by_category": {
+            "Unauthorized access": 3
+          },
+          "distinct_affected_assets": 3,
+          "unassigned_incidents": 2,
+          "without_measured_resolution": 3,
+          "resolution_sample_count": 0,
+          "mean_resolution_hours": null,
+          "source": "authorized incidents service HTTP API",
+          "timezone": "UTC"
+        }
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/summary?invalid=1",
+      "status": 400,
+      "response": {
+        "status": "error",
+        "message": "Report endpoints do not accept query parameters"
+      }
+    },
+    {
+      "service": "playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks/recommendations/3",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "incident_id": 3,
+          "recommendations": [
+            {
+              "id": 1,
+              "name": "Container check",
+              "incident_category": "Unauthorized access",
+              "severity": "High",
+              "score": 2,
+              "reason": "Matching incident category and severity"
+            },
+            {
+              "id": 2,
+              "name": "Container check",
+              "incident_category": "Unauthorized access",
+              "severity": "High",
+              "score": 2,
+              "reason": "Matching incident category and severity"
+            },
+            {
+              "id": 3,
+              "name": "Container check",
+              "incident_category": "Unauthorized access",
+              "severity": "High",
+              "score": 2,
+              "reason": "Matching incident category and severity"
+            }
+          ],
+          "rule": "Category match required; exact severity ranked first. Human review required."
+        }
+      }
+    },
+    {
+      "service": "playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks/recommendations/3",
+      "status": 403,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/notifications/user/5",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 7,
+            "user_id": 5,
+            "title": "Incident assignment",
+            "message": "You are assigned incident 3: Container fixture",
+            "notification_type": "Incident Assignment",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-01T18:42:15Z",
+            "read_date": null
+          }
+        ]
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/v2/notifications/user/5?page_size=1",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "api_version": 2,
+          "items": [
+            {
+              "id": 7,
+              "user_id": 5,
+              "title": "Incident assignment",
+              "message": "You are assigned incident 3: Container fixture",
+              "notification_type": "Incident Assignment",
+              "severity": "High",
+              "status": "Unread",
+              "creation_date": "2026-12-01T18:42:15Z",
+              "read_date": null,
+              "is_read": false
+            }
+          ],
+          "page": 1,
+          "page_size": 1,
+          "total": 1,
+          "has_next": false
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "logs": true
+          }
+        }
+      }
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true
+          }
+        }
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": true
+          }
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "users",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "logs": false
+          }
+        }
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "notifications",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": false
+          }
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "logs": true
+          }
+        }
+      }
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true
+          }
+        }
+      }
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": true
+          }
+        }
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "threats service is unavailable"
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "threats service is unavailable"
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "status": 503,
+      "response": {
+        "status": "error",
+        "message": "threats circuit is open; report unavailable"
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/circuit-status",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "users": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "assets": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "incidents": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "threats": {
+            "state": "open",
+            "failures": 2,
+            "opened_at": 3125.177111128
+          },
+          "logs": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          }
+        }
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "total": 3,
+          "by_severity": {
+            "High": 3
+          },
+          "by_type": {
+            "Domain": 3
+          },
+          "recent_indicators": [
+            {
+              "id": 3,
+              "threat_type": "Domain",
+              "threat_value": "check-76c1a11d.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T18:41:41.903001+00:00"
+            },
+            {
+              "id": 2,
+              "threat_type": "Domain",
+              "threat_value": "check-4739bf9f.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T17:58:28.601558+00:00"
+            },
+            {
+              "id": 1,
+              "threat_type": "Domain",
+              "threat_value": "check-0250929b.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T17:58:05.972504+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/circuit-status",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "users": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "assets": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "incidents": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "threats": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          },
+          "logs": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          }
+        }
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/users",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "full_name": "Sprint II Demo Administrator",
+            "username": "sprint2admin",
+            "email": "sprint2admin@example.test",
+            "department": "Lab",
+            "role": "Security Administrator",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:57:51Z",
+            "last_login_date": "2026-12-01T18:43:14Z"
+          },
+          {
+            "id": 2,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_0250929b",
+            "email": "employee-0250929b@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:05Z",
+            "last_login_date": "2026-12-01T17:58:05Z"
+          },
+          {
+            "id": 3,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_4739bf9f",
+            "email": "employee-4739bf9f@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:28Z",
+            "last_login_date": "2026-12-01T17:58:28Z"
+          },
+          {
+            "id": 4,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_76c1a11d",
+            "email": "employee-76c1a11d@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:41:41Z",
+            "last_login_date": "2026-12-01T18:41:41Z"
+          },
+          {
+            "id": 5,
+            "full_name": "Demo Analyst",
+            "username": "analyst_86b32c06",
+            "email": "analyst-86b32c06@example.test",
+            "department": "Lab",
+            "role": "Security Analyst",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:42:14Z",
+            "last_login_date": "2026-12-01T18:42:14Z"
+          }
+        ]
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/users",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "full_name": "Sprint II Demo Administrator",
+            "username": "sprint2admin",
+            "email": "sprint2admin@example.test",
+            "department": "Lab",
+            "role": "Security Administrator",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:57:51Z",
+            "last_login_date": "2026-12-01T18:43:14Z"
+          },
+          {
+            "id": 2,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_0250929b",
+            "email": "employee-0250929b@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:05Z",
+            "last_login_date": "2026-12-01T17:58:05Z"
+          },
+          {
+            "id": 3,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_4739bf9f",
+            "email": "employee-4739bf9f@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:28Z",
+            "last_login_date": "2026-12-01T17:58:28Z"
+          },
+          {
+            "id": 4,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_76c1a11d",
+            "email": "employee-76c1a11d@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:41:41Z",
+            "last_login_date": "2026-12-01T18:41:41Z"
+          },
+          {
+            "id": 5,
+            "full_name": "Demo Analyst",
+            "username": "analyst_86b32c06",
+            "email": "analyst-86b32c06@example.test",
+            "department": "Lab",
+            "role": "Security Analyst",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:42:14Z",
+            "last_login_date": "2026-12-01T18:42:14Z"
+          }
+        ]
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/users",
+      "status": 401,
+      "response": {
+        "status": "error",
+        "message": "Missing, invalid, or expired bearer token"
+      }
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/users",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "full_name": "Sprint II Demo Administrator",
+            "username": "sprint2admin",
+            "email": "sprint2admin@example.test",
+            "department": "Lab",
+            "role": "Security Administrator",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:57:51Z",
+            "last_login_date": "2026-12-01T18:43:14Z"
+          },
+          {
+            "id": 2,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_0250929b",
+            "email": "employee-0250929b@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:05Z",
+            "last_login_date": "2026-12-01T17:58:05Z"
+          },
+          {
+            "id": 3,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_4739bf9f",
+            "email": "employee-4739bf9f@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T17:58:28Z",
+            "last_login_date": "2026-12-01T17:58:28Z"
+          },
+          {
+            "id": 4,
+            "full_name": "Sprint II Demo Employee",
+            "username": "s2employee_76c1a11d",
+            "email": "employee-76c1a11d@example.test",
+            "department": "Lab",
+            "role": "Regular Employee/User",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:41:41Z",
+            "last_login_date": "2026-12-01T18:41:41Z"
+          },
+          {
+            "id": 5,
+            "full_name": "Demo Analyst",
+            "username": "analyst_86b32c06",
+            "email": "analyst-86b32c06@example.test",
+            "department": "Lab",
+            "role": "Security Analyst",
+            "account_status": "Active",
+            "created_date": "2026-12-01T18:42:14Z",
+            "last_login_date": "2026-12-01T18:42:14Z"
+          }
+        ]
+      }
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/3",
+      "status": 200,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 3,
+          "asset_name": "Sprint II Docker asset 76c1a11d",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.20",
+          "operating_system": null,
+          "owner_id": 4,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active",
+          "related_incident_ids": [
+            3
+          ],
+          "related_vulnerability_ids": [
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "requests_recorded": 73,
+  "rate_limit_statuses": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    429
+  ],
+  "rotation_grace_and_retirement_verified": true,
+  "breaker_open_and_recovery_verified": true
+}
