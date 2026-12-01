@@ -1,15 +1,24 @@
 """Reports aggregate authorized HTTP responses, never cross-service SQL."""
 import os
+import heapq
 from collections import Counter
+from flask import request
 from common import runtime as rt
+from part3.circuit import CircuitBreaker
+from part3.analytics import incident_analytics
 
 
 class ReportService:
+    def __init__(self):
+        self.breaker = CircuitBreaker()
+
     def records(self, service):
-        records = rt.call(service, 'GET', '/' + service)
-        if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
-            raise rt.APIError(f'{service} returned an unsupported list contract; report cannot be calculated', 503)
-        return records
+        def operation():
+            records = rt.call(service, 'GET', '/' + service)
+            if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
+                raise rt.APIError(f'{service} returned an unsupported list contract; report cannot be calculated', 503)
+            return records
+        return self.breaker.run(service, operation)
 
     def grouped(self, records, key):
         if any(key not in row for row in records):
@@ -19,9 +28,11 @@ class ReportService:
     def recent(self, records, key):
         if any(not isinstance(row.get(key), str) for row in records):
             raise rt.APIError(f'Dependency response lacks timestamp {key}', 503)
-        return sorted(records, key=lambda row: row[key], reverse=True)[:10]
+        return heapq.nlargest(10, records, key=lambda row: row[key])
 
     def generate(self, kind):
+        if kind == 'analytics':
+            return incident_analytics(self.records('incidents'))
         if kind == 'summary':
             data = {service: self.records(service) for service in ('users', 'assets', 'incidents', 'threats', 'logs')}
             return {'users': len(data['users']), 'assets': len(data['assets']),
@@ -57,8 +68,15 @@ class ReportService:
 
 def register(app, prefix):
     service = ReportService()
-    for kind in ('summary', 'incidents', 'assets', 'threats', 'vulnerabilities', 'activity'):
+    @app.get(prefix + '/reports/circuit-status')
+    @rt.protected(rt.ADMIN, rt.AUDITOR)
+    def circuit_status():
+        return rt.ok(service.breaker.snapshot())
+
+    for kind in ('summary', 'incidents', 'assets', 'threats', 'vulnerabilities', 'activity', 'analytics'):
         def report(kind=kind):
+            if request.args:
+                raise rt.APIError('Report endpoints do not accept query parameters', 400)
             try:
                 return rt.ok(service.generate(kind))
             except (KeyError, TypeError, ValueError) as error:

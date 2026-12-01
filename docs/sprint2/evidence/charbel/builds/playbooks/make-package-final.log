@@ -1,0 +1,28 @@
+mingw32-make: Entering directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part3/playbooks'
+"../../.venv-sprint2/Scripts/pyb.exe" --no-venvs package
+........                                                                 [100%]
+8 passed, 4 deselected in 1.72s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:40:32
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building charbel-faddoul-playbooks version 2.0.0
+[INFO]  Executing build in c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part3\playbooks
+[INFO]  Going to execute task package
+[INFO]  Building distribution in d:eece435l-sprint2-tools\builds\playbooks\dist\charbel-faddoul-playbooks-2.0.0
+[INFO]  Copying scripts to d:eece435l-sprint2-tools\builds\playbooks\dist\charbel-faddoul-playbooks-2.0.0\scripts
+Packaged: d:eece435l-sprint2-tools\builds\playbooks\playbooks-sprint2.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: charbel-faddoul-playbooks
+             Version: 2.0.0
+      Base directory: c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part3\playbooks
+        Environments: 
+               Tasks: prepare [109 ms] compile_sources [15 ms] run_unit_tests [3014 ms] package [24 ms]
+Build finished at 2026-12-01 20:40:36
+Build took 3 seconds (3812 ms)
+mingw32-make: Leaving directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part3/playbooks'

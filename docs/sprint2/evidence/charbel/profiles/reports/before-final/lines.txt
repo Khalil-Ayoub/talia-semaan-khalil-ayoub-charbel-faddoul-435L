@@ -1,0 +1,31 @@
+Timer unit: 1e-07 s
+
+Total time: 3.38068 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part3\reports.py
+Function: register.<locals>.report at line 61
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    61                                                   def report(kind=kind):
+    62         5         62.0     12.4      0.0              try:
+    63         5   33806696.0 6.76e+06    100.0                  return rt.ok(service.generate(kind))
+    64                                                       except (KeyError, TypeError, ValueError) as error:
+    65                                                           raise rt.APIError('Dependency returned malformed report data', 503) from error
+
+Total time: 0 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186                                               cursor = db().cursor()
+   187                                               cursor.row_factory = None
+   188                                               try:
+   189                                                   cursor.execute(query, parameters)
+   190                                                   columns = tuple(column[0] for column in cursor.description)
+   191                                                   return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193                                                   cursor.close()
+

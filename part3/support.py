@@ -26,7 +26,7 @@ def requested(action, description):
 
 
 def rows(query, values=()):
-    return [dict(r) for r in rt.db().execute(query, values)]
+    return rt.rows_as_dicts(query, values)
 
 
 def insert(table, data):

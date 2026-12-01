@@ -1,0 +1,30 @@
+Timer unit: 1e-07 s
+
+Total time: 0.191142 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part3\incidents.py
+Function: register.<locals>.incidents_list at line 47
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    47                                               @app.get(base)
+    48                                               @rt.protected(rt.ADMIN, rt.AUDITOR)
+    49                                               def incidents_list():
+    50         5    1911419.0 382283.8    100.0          return rt.ok(rows('SELECT * FROM incidents ORDER BY id'))
+
+Total time: 0.0993356 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186         5      18702.0   3740.4      1.9      cursor = db().cursor()
+   187         5         18.0      3.6      0.0      cursor.row_factory = None
+   188         5          6.0      1.2      0.0      try:
+   189         5      16515.0   3303.0      1.7          cursor.execute(query, parameters)
+   190         5        587.0    117.4      0.1          columns = tuple(column[0] for column in cursor.description)
+   191         5     957381.0 191476.2     96.4          return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193         5        147.0     29.4      0.0          cursor.close()
+

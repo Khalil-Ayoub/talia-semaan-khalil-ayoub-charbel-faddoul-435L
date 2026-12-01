@@ -1,0 +1,44 @@
+{
+  "service": "reports",
+  "owner": "Charbel Faddoul",
+  "date_utc": "2026-12-01T18:37:23.753856+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "records_per_fixture_table": 5000,
+  "requests_per_trial": 5,
+  "trials_seconds": [
+    2.1991387999987637,
+    2.138616699998238,
+    2.057749599996896,
+    2.1661659000019426,
+    2.0242460000008577,
+    2.0917751000015414,
+    2.091215000000375,
+    1.9984245999985433,
+    2.1025397999983397,
+    2.1055168000020785,
+    2.571309500002826,
+    2.2959651999990456,
+    2.0548600000001898,
+    2.0766898000001675,
+    2.1215038999980607
+  ],
+  "median_seconds": 2.1025397999983397,
+  "response_bytes_per_trial": 9645,
+  "memory_peak_mib": 70.76953125,
+  "memory_increase_mib": 4.92578125,
+  "endpoint": "/charbel-faddoul/reports/summary",
+  "dependencies": "Separate real HTTP service processes; real password login",
+  "memory_scope": "Foreground target service/harness RSS; dependency child processes excluded",
+  "workload_sha256": "54a6f47f2fb10608aba05e7288a74c3930a93c48af094f56f3e0b2e30941494a",
+  "source_sha256": {
+    "common/runtime.py": "a90f5b4fc5cb3c206e947755fffa73788b9091c75baa114d108bf81b895ca791",
+    "part3/app.py": "1f05330e2ba276dd9932f158136496e1d055054fd4bf2fd0fdbb6a70f9ed7f98",
+    "part3/reports.py": "45413090d4b1906ac6b8e9b9f1395f48b21da64f0a2cd3c4362847be210d1f38"
+  },
+  "tools": {
+    "Flask": "3.1.3",
+    "requests": "2.34.2",
+    "line-profiler": "5.1.0",
+    "memory-profiler": "0.61.0"
+  }
+}

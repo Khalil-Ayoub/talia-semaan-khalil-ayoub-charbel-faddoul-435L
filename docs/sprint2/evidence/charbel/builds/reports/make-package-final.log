@@ -1,0 +1,28 @@
+mingw32-make: Entering directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part3/reports'
+"../../.venv-sprint2/Scripts/pyb.exe" --no-venvs package
+......                                                                   [100%]
+6 passed, 4 deselected in 0.62s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:40:29
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building charbel-faddoul-reports version 2.0.0
+[INFO]  Executing build in c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part3\reports
+[INFO]  Going to execute task package
+[INFO]  Building distribution in d:eece435l-sprint2-tools\builds\reports\dist\charbel-faddoul-reports-2.0.0
+[INFO]  Copying scripts to d:eece435l-sprint2-tools\builds\reports\dist\charbel-faddoul-reports-2.0.0\scripts
+Packaged: d:eece435l-sprint2-tools\builds\reports\reports-sprint2.tar.gz
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: charbel-faddoul-reports
+             Version: 2.0.0
+      Base directory: c:\users\admin\desktop\khalil aub\fall 2026\eece 435l\talia semaan-khalil ayoub-charbel faddoul\part3\reports
+        Environments: 
+               Tasks: prepare [109 ms] compile_sources [31 ms] run_unit_tests [1756 ms] package [19 ms]
+Build finished at 2026-12-01 20:40:31
+Build took 2 seconds (2555 ms)
+mingw32-make: Leaving directory 'C:/Users/Admin/Desktop/Khalil AUB/Fall 2026/EECE 435L/talia semaan-khalil ayoub-charbel faddoul/part3/reports'

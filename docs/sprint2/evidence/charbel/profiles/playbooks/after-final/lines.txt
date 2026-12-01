@@ -1,0 +1,30 @@
+Timer unit: 1e-07 s
+
+Total time: 0.311221 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part3\playbooks.py
+Function: register.<locals>.playbooks_detail at line 64
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    64                                               @app.get(base + '/<int:playbook_id>')
+    65                                               @rt.protected(rt.ADMIN, rt.ANALYST, rt.AUDITOR)
+    66                                               def playbooks_detail(playbook_id):
+    67         5    3112211.0 622442.2    100.0          return rt.ok(service.detail(playbook_id))
+
+Total time: 0.149543 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186        10       2751.0    275.1      0.2      cursor = db().cursor()
+   187        10         99.0      9.9      0.0      cursor.row_factory = None
+   188        10         20.0      2.0      0.0      try:
+   189        10      15287.0   1528.7      1.0          cursor.execute(query, parameters)
+   190        10       1305.0    130.5      0.1          columns = tuple(column[0] for column in cursor.description)
+   191        10    1475746.0 147574.6     98.7          return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193        10        224.0     22.4      0.0          cursor.close()
+
