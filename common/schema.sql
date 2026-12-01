@@ -64,3 +64,24 @@ CREATE TABLE IF NOT EXISTS action_history (
  status TEXT NOT NULL, assigned_user_id INTEGER REFERENCES users(id), changed_by INTEGER NOT NULL REFERENCES users(id),
  timestamp TEXT NOT NULL
 );
+
+-- Sprint II: Khalil Ayoub. Index the existing asset relationship lookups.
+CREATE INDEX IF NOT EXISTS idx_asset_history_asset_id ON asset_history(asset_id,id);
+CREATE INDEX IF NOT EXISTS idx_incidents_asset_analyst ON incidents(asset_id,assigned_analyst_id);
+CREATE INDEX IF NOT EXISTS idx_vulnerabilities_asset_id ON vulnerabilities(asset_id,id);
+
+CREATE TABLE IF NOT EXISTS assets_favorites (
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ resource_id INTEGER NOT NULL REFERENCES assets(id) ON DELETE CASCADE,
+ saved_at TEXT NOT NULL, PRIMARY KEY(user_id,resource_id)
+);
+CREATE TABLE IF NOT EXISTS threats_favorites (
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ resource_id INTEGER NOT NULL REFERENCES threats(id) ON DELETE CASCADE,
+ saved_at TEXT NOT NULL, PRIMARY KEY(user_id,resource_id)
+);
+CREATE TABLE IF NOT EXISTS vulnerabilities_favorites (
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ resource_id INTEGER NOT NULL REFERENCES vulnerabilities(id) ON DELETE CASCADE,
+ saved_at TEXT NOT NULL, PRIMARY KEY(user_id,resource_id)
+);

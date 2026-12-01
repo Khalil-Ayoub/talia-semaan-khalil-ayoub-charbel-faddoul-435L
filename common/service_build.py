@@ -31,9 +31,11 @@ def compile_service(part):
 
 
 def test_service(part, service, target):
+    extra = ROOT / 'tests' / part / 'test_enhancements.py'
     subprocess.run([sys.executable, '-m', 'pytest',
                     str(ROOT / 'tests' / part / ('test_' + service + '.py')),
                     str(ROOT / 'tests' / part / 'test_service_errors.py'),
+                    *([str(extra)] if extra.exists() else []),
                     '-k', service, '-q', '--junitxml=' + str(target / 'reports' / 'pytest.xml')],
                    cwd=ROOT, check=True)
 

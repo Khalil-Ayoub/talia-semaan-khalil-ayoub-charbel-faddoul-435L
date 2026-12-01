@@ -46,8 +46,9 @@ def url(service, path=''):
 
 
 class APIError(Exception):
-    def __init__(self, message, code=400):
+    def __init__(self, message, code=400, headers=None):
         self.message, self.code = message, code
+        self.headers = headers or {}
 
 
 def db():
@@ -69,7 +70,7 @@ def make_app(service):
             connection.close()
     @app.errorhandler(APIError)
     def api_error(error):
-        return jsonify(status='error', message=error.message), error.code
+        return jsonify(status='error', message=error.message), error.code, error.headers
     @app.errorhandler(sqlite3.IntegrityError)
     def integrity_error(_error):
         return jsonify(status='error', message='Duplicate record or a related record prevents this operation'), 409

@@ -6,6 +6,7 @@ import math
 import re
 
 from flask import g, request
+from part1.enhancements import WriteLimiter, register_favorites
 
 from common.runtime import (ADMIN, ANALYST, AUDITOR, CONFIG, LEVELS, APIError,
     audit, body, call, choice, db, fetch, make_app, now, ok, positive_id,
@@ -108,7 +109,9 @@ class ResourceService:
         self.app = make_app(service)
         # JSON object order is not part of the API; avoid sorting every row's keys.
         self.app.json.sort_keys = False
+        self.limiter = WriteLimiter()
         self.register()
+        register_favorites(self)
 
     def register(self):
         service, app = self.service, self.app
@@ -120,6 +123,7 @@ class ResourceService:
         @app.post(base)
         @protected(ADMIN)
         def create():
+            self.limiter.check(g.user['id'])
             data = body(REQUIRED[service], FIELDS[service])
             validate(service, data)
             if service == 'assets':
