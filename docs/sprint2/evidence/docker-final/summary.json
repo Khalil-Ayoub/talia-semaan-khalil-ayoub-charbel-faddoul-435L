@@ -1,0 +1,43 @@
+{
+  "all_nine_http_checks": [
+    {
+      "service": "users",
+      "status": 200
+    },
+    {
+      "service": "logs",
+      "status": 200
+    },
+    {
+      "service": "notifications",
+      "status": 200
+    },
+    {
+      "service": "assets",
+      "status": 200
+    },
+    {
+      "service": "threats",
+      "status": 200
+    },
+    {
+      "service": "vulnerabilities",
+      "status": 200
+    },
+    {
+      "service": "incidents",
+      "status": 200
+    },
+    {
+      "service": "reports",
+      "status": 200
+    },
+    {
+      "service": "playbooks",
+      "status": 200
+    }
+  ],
+  "saved_asset_survived_all_restarts": true,
+  "asset_id": 1,
+  "all_fault_injections_restored": true
+}

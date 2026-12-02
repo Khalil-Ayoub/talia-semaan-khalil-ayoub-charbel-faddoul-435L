@@ -1,0 +1,173 @@
+{
+  "captured_utc": "2026-12-02T20:14:28.547916+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "incidents",
+      "method": "POST",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents",
+      "actor": "admin",
+      "request_body": {
+        "title": "Evidence response recommendation",
+        "description": "Controlled Sprint II demonstration",
+        "category": "Malware",
+        "severity": "High",
+        "asset_id": 1
+      },
+      "status": 201,
+      "elapsed_seconds": 0.16013399999974354,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "title": "Evidence response recommendation",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": null,
+          "status": "Open",
+          "creation_date": "2026-12-02T20:14:27.560758+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/5/assign",
+      "actor": "admin",
+      "request_body": {
+        "assigned_analyst_id": 7
+      },
+      "status": 200,
+      "elapsed_seconds": 0.23571419999916543,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "title": "Evidence response recommendation",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": 7,
+          "status": "Open",
+          "creation_date": "2026-12-02T20:14:27.560758+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "playbooks",
+      "method": "POST",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks",
+      "actor": "admin",
+      "request_body": {
+        "name": "Evidence Malware High",
+        "description": "Human-reviewed demonstration response",
+        "incident_category": "Malware",
+        "severity": "High"
+      },
+      "status": 201,
+      "elapsed_seconds": 0.2074241999998776,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "name": "Evidence Malware High",
+          "description": "Human-reviewed demonstration response",
+          "incident_category": "Malware",
+          "severity": "High",
+          "created_by": 1,
+          "creation_date": "2026-12-02T20:14:27.990996+00:00",
+          "actions": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "playbooks",
+      "method": "POST",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks",
+      "actor": "admin",
+      "request_body": {
+        "name": "Evidence Malware Low",
+        "description": "Human-reviewed demonstration response",
+        "incident_category": "Malware",
+        "severity": "Low"
+      },
+      "status": 201,
+      "elapsed_seconds": 0.23569880000013654,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "name": "Evidence Malware Low",
+          "description": "Human-reviewed demonstration response",
+          "incident_category": "Malware",
+          "severity": "Low",
+          "created_by": 1,
+          "creation_date": "2026-12-02T20:14:28.293880+00:00",
+          "actions": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks/recommendations/5",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.06789059999937308,
+      "response": {
+        "status": "success",
+        "data": {
+          "incident_id": 5,
+          "recommendations": [
+            {
+              "id": 4,
+              "name": "Evidence Malware High",
+              "incident_category": "Malware",
+              "severity": "High",
+              "score": 2,
+              "reason": "Matching incident category and severity"
+            },
+            {
+              "id": 5,
+              "name": "Evidence Malware Low",
+              "incident_category": "Malware",
+              "severity": "Low",
+              "score": 1,
+              "reason": "Matching incident category; different severity, review before use"
+            }
+          ],
+          "rule": "Category match required; exact severity ranked first. Human review required."
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "playbooks",
+      "method": "GET",
+      "url": "http://127.0.0.1:5009/charbel-faddoul/playbooks/recommendations/5",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.11401249999926222,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    }
+  ]
+}

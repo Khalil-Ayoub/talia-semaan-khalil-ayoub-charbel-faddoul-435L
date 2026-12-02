@@ -1,0 +1,53 @@
+reports-1  |  * Serving Flask app 'reports'
+reports-1  |  * Debug mode: off
+reports-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+reports-1  |  * Running on all addresses (0.0.0.0)
+reports-1  |  * Running on http://127.0.0.1:5006
+reports-1  |  * Running on http://172.18.0.10:5006
+reports-1  | [33mPress CTRL+C to quit[0m
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:15] "[35m[1mGET /charbel-faddoul/reports/threats HTTP/1.1[0m" 503 -
+reports-1  | threats circuit opened
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:19] "[35m[1mGET /charbel-faddoul/reports/threats HTTP/1.1[0m" 503 -
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:19] "[35m[1mGET /charbel-faddoul/reports/threats HTTP/1.1[0m" 503 -
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:19] "GET /charbel-faddoul/reports/circuit-status HTTP/1.1" 200 -
+reports-1  | threats circuit entered half-open
+reports-1  | threats circuit recovered and closed
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:36] "GET /charbel-faddoul/reports/threats HTTP/1.1" 200 -
+reports-1  | 172.18.0.1 - - [01/Dec/2026 18:45:36] "GET /charbel-faddoul/reports/circuit-status HTTP/1.1" 200 -
+reports-1  |  * Serving Flask app 'reports'
+reports-1  |  * Debug mode: off
+reports-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+reports-1  |  * Running on all addresses (0.0.0.0)
+reports-1  |  * Running on http://127.0.0.1:5006
+reports-1  |  * Running on http://172.18.0.10:5006
+reports-1  | [33mPress CTRL+C to quit[0m
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:07:23] "GET /charbel-faddoul/reports/summary HTTP/1.1" 200 -
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:27:23] "[31m[1mGET /charbel-faddoul/reports/summary HTTP/1.1[0m" 401 -
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:29:44] "[31m[1mGET /charbel-faddoul/reports/summary HTTP/1.1[0m" 403 -
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:36:46] "[31m[1mGET /charbel-faddoul/reports/summary?bad=1 HTTP/1.1[0m" 400 -
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:38:51] "[33mGET /charbel-faddoul/reports/missing HTTP/1.1[0m" 404 -
+reports-1  |  * Serving Flask app 'reports'
+reports-1  |  * Debug mode: off
+reports-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+reports-1  |  * Running on all addresses (0.0.0.0)
+reports-1  |  * Running on http://127.0.0.1:5006
+reports-1  |  * Running on http://172.18.0.10:5006
+reports-1  | [33mPress CTRL+C to quit[0m
+reports-1  | [2026-12-02 19:48:36,498] ERROR in runtime: Unexpected service error
+reports-1  | Traceback (most recent call last):
+reports-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+reports-1  |     rv = self.dispatch_request()
+reports-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+reports-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+reports-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+reports-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+reports-1  |   File "/app/common/runtime.py", line 142, in wrapped
+reports-1  |     return func(*args, **kwargs)
+reports-1  |            ^^^^^^^^^^^^^^^^^^^^^
+reports-1  |   File "/app/part3/reports.py", line 81, in report
+reports-1  |     return rt.ok(service.generate(kind))
+reports-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+reports-1  |   File "/app/common/runtime.py", line 197, in ok
+reports-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+reports-1  | RuntimeError: Controlled Sprint II fault injection
+reports-1  | 172.18.0.1 - - [02/Dec/2026 19:48:36] "[35m[1mGET /charbel-faddoul/reports/summary HTTP/1.1[0m" 500 -

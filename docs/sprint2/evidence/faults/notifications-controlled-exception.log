@@ -1,0 +1,41 @@
+notifications-1  |  * Serving Flask app 'notifications'
+notifications-1  |  * Debug mode: off
+notifications-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+notifications-1  |  * Running on all addresses (0.0.0.0)
+notifications-1  |  * Running on http://127.0.0.1:5008
+notifications-1  |  * Running on http://172.18.0.4:5008
+notifications-1  | [33mPress CTRL+C to quit[0m
+notifications-1  |  * Serving Flask app 'notifications'
+notifications-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+notifications-1  |  * Running on all addresses (0.0.0.0)
+notifications-1  |  * Running on http://127.0.0.1:5008
+notifications-1  |  * Running on http://172.18.0.4:5008
+notifications-1  | [33mPress CTRL+C to quit[0m
+notifications-1  |  * Debug mode: off
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:07:23] "GET /talia-semaan/notifications/user/1 HTTP/1.1" 200 -
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:26:33] "[31m[1mGET /talia-semaan/notifications/user/1 HTTP/1.1[0m" 401 -
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:30:28] "[31m[1mGET /talia-semaan/notifications/search HTTP/1.1[0m" 403 -
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:35:55] "[31m[1mGET /talia-semaan/v2/notifications/user/1?page=0 HTTP/1.1[0m" 400 -
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:39:39] "[33mGET /talia-semaan/notifications/999999 HTTP/1.1[0m" 404 -
+notifications-1  |  * Serving Flask app 'notifications'
+notifications-1  |  * Debug mode: off
+notifications-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+notifications-1  |  * Running on all addresses (0.0.0.0)
+notifications-1  |  * Running on http://127.0.0.1:5008
+notifications-1  |  * Running on http://172.18.0.4:5008
+notifications-1  | [33mPress CTRL+C to quit[0m
+notifications-1  | [2026-12-02 19:53:55,879] ERROR in runtime: Unexpected service error
+notifications-1  | Traceback (most recent call last):
+notifications-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+notifications-1  |     rv = self.dispatch_request()
+notifications-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+notifications-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+notifications-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+notifications-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+notifications-1  |   File "/app/part2/notifications.py", line 189, in list_notifications
+notifications-1  |     return success(service.list_for_user(user_id))
+notifications-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+notifications-1  |   File "/app/part2/core.py", line 39, in success
+notifications-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+notifications-1  | RuntimeError: Controlled Sprint II fault injection
+notifications-1  | 172.18.0.1 - - [02/Dec/2026 19:53:55] "[35m[1mGET /talia-semaan/notifications/user/1 HTTP/1.1[0m" 500 -

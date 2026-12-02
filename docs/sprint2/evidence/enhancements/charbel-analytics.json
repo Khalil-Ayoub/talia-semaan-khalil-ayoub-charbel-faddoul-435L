@@ -1,0 +1,199 @@
+{
+  "captured_utc": "2026-12-02T20:14:27.522184+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "incidents",
+      "method": "POST",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents",
+      "actor": "admin",
+      "request_body": {
+        "title": "Evidence response-time sample",
+        "description": "Controlled Sprint II demonstration",
+        "category": "Malware",
+        "severity": "High",
+        "asset_id": 1
+      },
+      "status": 201,
+      "elapsed_seconds": 0.15651290000005247,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "title": "Evidence response-time sample",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": null,
+          "status": "Open",
+          "creation_date": "2026-12-02T20:14:26.501593+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/4/assign",
+      "actor": "admin",
+      "request_body": {
+        "assigned_analyst_id": 7
+      },
+      "status": 200,
+      "elapsed_seconds": 0.26882209999985207,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "title": "Evidence response-time sample",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": 7,
+          "status": "Open",
+          "creation_date": "2026-12-02T20:14:26.501593+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/4/status",
+      "actor": "analyst",
+      "request_body": {
+        "status": "Under Investigation"
+      },
+      "status": 200,
+      "elapsed_seconds": 0.13705899999968096,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "title": "Evidence response-time sample",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": 7,
+          "status": "Under Investigation",
+          "creation_date": "2026-12-02T20:14:26.501593+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/4/status",
+      "actor": "analyst",
+      "request_body": {
+        "status": "Mitigated"
+      },
+      "status": 200,
+      "elapsed_seconds": 0.07084620000023278,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "title": "Evidence response-time sample",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": 7,
+          "status": "Mitigated",
+          "creation_date": "2026-12-02T20:14:26.501593+00:00",
+          "resolution_date": null,
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "incidents",
+      "method": "PUT",
+      "url": "http://127.0.0.1:5003/charbel-faddoul/incidents/4/status",
+      "actor": "analyst",
+      "request_body": {
+        "status": "Resolved"
+      },
+      "status": 200,
+      "elapsed_seconds": 0.20222319999993488,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "title": "Evidence response-time sample",
+          "description": "Controlled Sprint II demonstration",
+          "category": "Malware",
+          "severity": "High",
+          "reporter_id": 1,
+          "asset_id": 1,
+          "assigned_analyst_id": 7,
+          "status": "Resolved",
+          "creation_date": "2026-12-02T20:14:26.501593+00:00",
+          "resolution_date": "2026-12-02T20:14:27.249503+00:00",
+          "notes": []
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/analytics",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.06158359999972163,
+      "response": {
+        "status": "success",
+        "data": {
+          "incidents_by_utc_day": {
+            "2026-12-01": 3,
+            "2026-12-02": 1
+          },
+          "incidents_by_category": {
+            "Malware": 1,
+            "Unauthorized access": 3
+          },
+          "distinct_affected_assets": 3,
+          "unassigned_incidents": 2,
+          "without_measured_resolution": 3,
+          "resolution_sample_count": 1,
+          "mean_resolution_hours": 0.0002,
+          "source": "authorized incidents service HTTP API",
+          "timezone": "UTC"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/analytics",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.14580690000002505,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    }
+  ]
+}

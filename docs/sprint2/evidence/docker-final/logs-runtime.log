@@ -1,0 +1,12 @@
+logs-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+logs-1  |  * Running on all addresses (0.0.0.0)
+logs-1  |  * Running on http://127.0.0.1:5005
+logs-1  |  * Running on http://172.18.0.2:5005
+logs-1  | [33mPress CTRL+C to quit[0m
+logs-1  |  * Serving Flask app 'logs'
+logs-1  |  * Debug mode: off
+logs-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+logs-1  |  * Running on all addresses (0.0.0.0)
+logs-1  |  * Running on http://127.0.0.1:5005
+logs-1  |  * Running on http://172.18.0.2:5005
+logs-1  | [33mPress CTRL+C to quit[0m

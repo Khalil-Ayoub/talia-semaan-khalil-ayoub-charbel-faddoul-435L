@@ -1,0 +1,44 @@
+vulnerabilities-1  |  * Serving Flask app 'vulnerabilities'
+vulnerabilities-1  |  * Debug mode: off
+vulnerabilities-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+vulnerabilities-1  |  * Running on all addresses (0.0.0.0)
+vulnerabilities-1  |  * Running on http://127.0.0.1:5007
+vulnerabilities-1  |  * Running on http://172.18.0.9:5007
+vulnerabilities-1  | [33mPress CTRL+C to quit[0m
+vulnerabilities-1  |  * Serving Flask app 'vulnerabilities'
+vulnerabilities-1  |  * Debug mode: off
+vulnerabilities-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+vulnerabilities-1  |  * Running on all addresses (0.0.0.0)
+vulnerabilities-1  |  * Running on http://127.0.0.1:5007
+vulnerabilities-1  |  * Running on http://172.18.0.8:5007
+vulnerabilities-1  | [33mPress CTRL+C to quit[0m
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:07:22] "GET /khalil-ayoub/vulnerabilities HTTP/1.1" 200 -
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:22:34] "[31m[1mGET /khalil-ayoub/vulnerabilities HTTP/1.1[0m" 401 -
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:31:41] "[31m[1mGET /khalil-ayoub/vulnerabilities HTTP/1.1[0m" 403 -
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:34:41] "[31m[1mGET /khalil-ayoub/vulnerabilities/search?bad=1 HTTP/1.1[0m" 400 -
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:41:04] "[33mGET /khalil-ayoub/vulnerabilities/999999 HTTP/1.1[0m" 404 -
+vulnerabilities-1  |  * Serving Flask app 'vulnerabilities'
+vulnerabilities-1  |  * Debug mode: off
+vulnerabilities-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+vulnerabilities-1  |  * Running on all addresses (0.0.0.0)
+vulnerabilities-1  |  * Running on http://127.0.0.1:5007
+vulnerabilities-1  |  * Running on http://172.18.0.8:5007
+vulnerabilities-1  | [33mPress CTRL+C to quit[0m
+vulnerabilities-1  | [2026-12-02 19:46:08,645] ERROR in runtime: Unexpected service error
+vulnerabilities-1  | Traceback (most recent call last):
+vulnerabilities-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+vulnerabilities-1  |     rv = self.dispatch_request()
+vulnerabilities-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+vulnerabilities-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+vulnerabilities-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+vulnerabilities-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vulnerabilities-1  |   File "/app/common/runtime.py", line 142, in wrapped
+vulnerabilities-1  |     return func(*args, **kwargs)
+vulnerabilities-1  |            ^^^^^^^^^^^^^^^^^^^^^
+vulnerabilities-1  |   File "/app/part1/app.py", line 152, in all_records
+vulnerabilities-1  |     return ok(rows_as_dicts(f'SELECT * FROM {service} ORDER BY id'))
+vulnerabilities-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+vulnerabilities-1  |   File "/app/common/runtime.py", line 197, in ok
+vulnerabilities-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+vulnerabilities-1  | RuntimeError: Controlled Sprint II fault injection
+vulnerabilities-1  | 172.18.0.1 - - [02/Dec/2026 19:46:08] "[35m[1mGET /khalil-ayoub/vulnerabilities HTTP/1.1[0m" 500 -

@@ -1,0 +1,58 @@
+{
+  "student": "Khalil Ayoub",
+  "service": "threats",
+  "date_utc": "2026-12-02T20:09:34.386539+00:00",
+  "image": "security-sprint2-threats:local",
+  "image_id": "sha256:40ada661f9cf990fdb6743f4a9e44e71f6e6d61b87ff17d7cfdb42c5320bff71",
+  "image_size_bytes": 207768203,
+  "running": true,
+  "health": "healthy",
+  "user": "10001:10001",
+  "port_bindings": {
+    "5004/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "5004"
+      }
+    ]
+  },
+  "networks": [
+    "security-sprint2_security"
+  ],
+  "mounts": [
+    {
+      "Type": "volume",
+      "Name": "security-sprint2_project-data",
+      "Destination": "/data"
+    }
+  ],
+  "environment_variable_names": [
+    "ASSETS_BASE_URL",
+    "GPG_KEY",
+    "INCIDENTS_BASE_URL",
+    "LANG",
+    "LOGS_BASE_URL",
+    "NOTIFICATIONS_BASE_URL",
+    "PATH",
+    "PLAYBOOKS_BASE_URL",
+    "PREVIOUS_TOKEN_SIGNING_KEY",
+    "PROJECT_DB",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONUNBUFFERED",
+    "PYTHON_SHA256",
+    "PYTHON_VERSION",
+    "REPORTS_BASE_URL",
+    "SERVICE_SECRET",
+    "THREATS_BASE_URL",
+    "TOKEN_SIGNING_KEY",
+    "USERS_BASE_URL",
+    "VULNERABILITIES_BASE_URL"
+  ],
+  "source_restoration": {
+    "sha256": "3ae28c828c31ec4d23b0f1b2474701f5cb1f5c935f80b01cb39c8ed67a7b37a7",
+    "fault_marker_absent": true,
+    "python": "3.11.18 (main, Nov 24 2026, 05:04:59) [GCC 12.2.0]"
+  },
+  "stop_observed": true,
+  "restart_observed": true
+}

@@ -1,0 +1,139 @@
+{
+  "captured_utc": "2026-12-02T20:16:28.764935+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 4.030650699999569,
+      "response": {
+        "status": "error",
+        "message": "threats service is unavailable"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 3.11854940000012,
+      "response": {
+        "status": "error",
+        "message": "threats service is unavailable"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 0.01892720000068948,
+      "response": {
+        "status": "error",
+        "message": "threats circuit is open; report unavailable"
+      },
+      "retry_after": "10"
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/circuit-status",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.017142699999567412,
+      "response": {
+        "status": "success",
+        "data": {
+          "threats": {
+            "state": "open",
+            "failures": 2,
+            "opened_at": 4262.90423841
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/threats",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.043585699999312055,
+      "response": {
+        "status": "success",
+        "data": {
+          "total": 3,
+          "by_severity": {
+            "High": 3
+          },
+          "by_type": {
+            "Domain": 3
+          },
+          "recent_indicators": [
+            {
+              "id": 3,
+              "threat_type": "Domain",
+              "threat_value": "check-76c1a11d.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T18:41:41.903001+00:00"
+            },
+            {
+              "id": 2,
+              "threat_type": "Domain",
+              "threat_value": "check-4739bf9f.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T17:58:28.601558+00:00"
+            },
+            {
+              "id": 1,
+              "threat_type": "Domain",
+              "threat_value": "check-0250929b.example.test",
+              "description": "Disposable container verification",
+              "severity": "High",
+              "source": "Local container check",
+              "date_added": "2026-12-01T17:58:05.972504+00:00"
+            }
+          ]
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "reports",
+      "method": "GET",
+      "url": "http://127.0.0.1:5006/charbel-faddoul/reports/circuit-status",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.01595199999974284,
+      "response": {
+        "status": "success",
+        "data": {
+          "threats": {
+            "state": "closed",
+            "failures": 0,
+            "opened_at": null
+          }
+        }
+      },
+      "retry_after": null
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "captured_utc": "2026-12-02T20:14:30.906446+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 201,
+      "elapsed_seconds": 0.062505400000191,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite saved"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 409,
+      "elapsed_seconds": 0.018684200000279816,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/1/favorite",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.04822390000026644,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/favorites",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.019663000000036845,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "asset_name": "Sprint II Docker asset 0250929b",
+            "asset_type": "Server",
+            "ip_address": "192.0.2.20",
+            "operating_system": null,
+            "owner_id": 2,
+            "department": "Lab",
+            "location": null,
+            "criticality_level": "High",
+            "status": "Active",
+            "saved_at": "2026-12-02T20:14:29.676429+00:00"
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "GET",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/favorites",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.01931940000031318,
+      "response": {
+        "status": "success",
+        "data": []
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/1/favorite",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 404,
+      "elapsed_seconds": 0.024827100000038627,
+      "response": {
+        "status": "error",
+        "message": "Favorite not found"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.08873170000060782,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite removed"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 201,
+      "elapsed_seconds": 0.08362690000012662,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite saved"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 409,
+      "elapsed_seconds": 0.04629449999993085,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "POST",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/1/favorite",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.05908899999940331,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/favorites",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.05531489999975747,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "threat_type": "Domain",
+            "threat_value": "check-0250929b.example.test",
+            "description": "Disposable container verification",
+            "severity": "High",
+            "source": "Local container check",
+            "date_added": "2026-12-01T17:58:05.972504+00:00",
+            "saved_at": "2026-12-02T20:14:29.962635+00:00"
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "GET",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/favorites",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.030844200000501587,
+      "response": {
+        "status": "success",
+        "data": []
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/1/favorite",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 404,
+      "elapsed_seconds": 0.029213300000265008,
+      "response": {
+        "status": "error",
+        "message": "Favorite not found"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "threats",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5004/khalil-ayoub/threats/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.12412190000031842,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite removed"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 201,
+      "elapsed_seconds": 0.09807179999916116,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite saved"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 409,
+      "elapsed_seconds": 0.034483499999623746,
+      "response": {
+        "status": "error",
+        "message": "Duplicate record or a related record prevents this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "POST",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/1/favorite",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.08556700000008277,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/favorites",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.03539329999966867,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 1,
+            "title": "Container fixture",
+            "description": "Disposable verification",
+            "cve_identifier": "CVE-2026-54321",
+            "cvss_score": 8.0,
+            "severity": "High",
+            "asset_id": 1,
+            "discovery_source": "Local container check",
+            "status": "Open",
+            "creation_date": "2026-12-01T17:58:06.101972+00:00",
+            "resolution_date": null,
+            "saved_at": "2026-12-02T20:14:30.407967+00:00"
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "GET",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/favorites",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.028540700000121433,
+      "response": {
+        "status": "success",
+        "data": []
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/1/favorite",
+      "actor": "other_analyst",
+      "request_body": null,
+      "status": 404,
+      "elapsed_seconds": 0.03524639999977808,
+      "response": {
+        "status": "error",
+        "message": "Favorite not found"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "vulnerabilities",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:5007/khalil-ayoub/vulnerabilities/1/favorite",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.2203217999995104,
+      "response": {
+        "status": "success",
+        "data": {
+          "resource_id": 1,
+          "message": "Favorite removed"
+        }
+      },
+      "retry_after": null
+    }
+  ]
+}

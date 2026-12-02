@@ -1,0 +1,128 @@
+{
+  "captured_utc": "2026-12-02T20:14:59.784804+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "actor": "admin",
+      "request_body": {
+        "asset_name": "Evidence quota sample",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "department": "Lab",
+        "owner_id": 6,
+        "criticality_level": "High"
+      },
+      "status": 201,
+      "elapsed_seconds": 0.17408310000064375,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 4,
+          "asset_name": "Evidence quota sample",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.77",
+          "operating_system": null,
+          "owner_id": 6,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "actor": "admin",
+      "request_body": {
+        "asset_name": "Evidence quota sample",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "department": "Lab",
+        "owner_id": 6,
+        "criticality_level": "High"
+      },
+      "status": 201,
+      "elapsed_seconds": 0.13717950000045676,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 5,
+          "asset_name": "Evidence quota sample",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.77",
+          "operating_system": null,
+          "owner_id": 6,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active"
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "actor": "admin",
+      "request_body": {
+        "asset_name": "Evidence quota sample",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "department": "Lab",
+        "owner_id": 6,
+        "criticality_level": "High"
+      },
+      "status": 429,
+      "elapsed_seconds": 0.017772400000467314,
+      "response": {
+        "status": "error",
+        "message": "Create request limit exceeded; retry later"
+      },
+      "retry_after": "10"
+    },
+    {
+      "service": "assets",
+      "method": "POST",
+      "url": "http://127.0.0.1:5002/khalil-ayoub/assets",
+      "actor": "admin",
+      "request_body": {
+        "asset_name": "Evidence quota sample",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.77",
+        "department": "Lab",
+        "owner_id": 6,
+        "criticality_level": "High"
+      },
+      "status": 201,
+      "elapsed_seconds": 1.5202460000000428,
+      "response": {
+        "status": "success",
+        "data": {
+          "id": 6,
+          "asset_name": "Evidence quota sample",
+          "asset_type": "Server",
+          "ip_address": "192.0.2.77",
+          "operating_system": null,
+          "owner_id": 6,
+          "department": "Lab",
+          "location": null,
+          "criticality_level": "High",
+          "status": "Active"
+        }
+      },
+      "retry_after": null
+    }
+  ],
+  "observed_environment": {
+    "RESOURCE_CREATE_LIMIT": "2",
+    "RESOURCE_CREATE_WINDOW_SECONDS": "10"
+  },
+  "default_configuration_restored_in_finally": true
+}

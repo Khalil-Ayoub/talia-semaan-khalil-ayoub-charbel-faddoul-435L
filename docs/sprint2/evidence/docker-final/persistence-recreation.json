@@ -1,0 +1,29 @@
+{
+  "asset_survived_recreation": true,
+  "persistence_evidence": {
+    "container_before": "3ef63b0b964c67368a9c7469345299f0401f044473db255144c8fca3b5458c9a",
+    "container_after": "43e16469255522e3d3e52d30e25cee6b7a2f03b2f1b8ebca8592bd4941bf7b67",
+    "status": 200,
+    "response": {
+      "status": "success",
+      "data": {
+        "id": 3,
+        "asset_name": "Sprint II Docker asset 76c1a11d",
+        "asset_type": "Server",
+        "ip_address": "192.0.2.20",
+        "operating_system": null,
+        "owner_id": 4,
+        "department": "Lab",
+        "location": null,
+        "criticality_level": "High",
+        "status": "Active",
+        "related_incident_ids": [
+          3
+        ],
+        "related_vulnerability_ids": [
+          3
+        ]
+      }
+    }
+  }
+}

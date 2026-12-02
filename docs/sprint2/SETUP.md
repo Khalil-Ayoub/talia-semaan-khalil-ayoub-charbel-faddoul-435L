@@ -52,7 +52,7 @@ ordinary local Python runs keep their original localhost addresses.
 
 All nine services share one persistent Docker volume. Host ports bind only to
 127.0.0.1. TCP healthchecks establish startup order; dependency-aware readiness
-will be a separate professional enhancement. These are local teaching/demo
+is provided separately by Talia's application endpoints. These are local teaching/demo
 containers, using the Flask development server with debug disabled.
 
 Bootstrap an administrator interactively, without putting a password in Git:
@@ -69,7 +69,7 @@ Run `python scripts/check_sprint1_baseline.py` before commits and delivery.
 ## Repeatable profiling
 
 ```text
-python scripts/profile_service.py assets --records 5000 --repeats 5 --trials 5 --output target/profiles/assets-before
+python scripts/profile_service.py assets --records 5000 --repeats 5 --trials 15 --output target/profiles/assets-before
 ```
 
 Repeat with a new output directory after optimization and with each service name.

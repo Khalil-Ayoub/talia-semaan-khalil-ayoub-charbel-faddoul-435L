@@ -14,6 +14,17 @@ not the three-person ZIP layout used for the Sprint I archive. The original
 Sprint I report must remain unchanged. Required execution and Git-history
 screenshots belong inside the new Sprint II report with captions/explanations.
 
+The completed [Sprint II report](<docs/Khalil Ayoub-Talia Semaan-Charbel Faddoul-Sprint2.docx>)
+contains the automatic table of contents and 134 captioned evidence figures.
+See [final validation](docs/sprint2/VALIDATION.md) for the actual test, Docker,
+Postman and enhancement results. Charbel's PR #5 and Talia's PR #6 are merged
+into `sprint2`, preserving their individual commits. Run the complete current
+suite with `python -m pytest tests -q` after installing `requirements-dev.txt`.
+
+The following sections retain Sprint I setup and submission context. For current
+Sprint II build, Docker and profiling commands use the setup link above; Sprint
+II is submitted as five separate files, not a ZIP.
+
 ## Responsibilities
 
 | Member | Services | Branch |

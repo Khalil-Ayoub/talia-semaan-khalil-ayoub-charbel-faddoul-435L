@@ -1,0 +1,9 @@
+Command: docker compose stop reports
+ Container security-sprint2-reports-1 Stopping 
+ Container security-sprint2-reports-1 Stopped 
+Observed Running=false after stop
+Command: docker compose up -d --no-deps --wait --wait-timeout 90 reports
+ Container security-sprint2-reports-1 Starting 
+ Container security-sprint2-reports-1 Started 
+ Container security-sprint2-reports-1 Waiting 
+ Container security-sprint2-reports-1 Healthy 

@@ -41,18 +41,32 @@ through Python's HTTP client: **these outputs are not Postman screenshots**.
 Authentication secrets, passwords, bearer tokens and fixture databases are
 excluded from the exported evidence and student handoffs.
 
-## Still required before submission
+## Final evidence and submission
 
-- Capture genuine execution and generated-file screenshots, including the
-  required Postman statuses for every service. Computer/browser control now
-  initializes successfully; evidence capture is in progress.
-- Finish the named Sprint II Word report, embedding screenshots next to the
-  explanation and captioning each with owner, service, requirement and operation.
-- Capture both Git history images after the teammates' Sprint II contributions
-  are present, and embed them in the report as well as providing separate images.
-- Verify TA invitation acceptance. Invitations for NourSN2004, HusseinMoukalled
-  and ranimtahmoush were sent and remained pending at the last check.
-- Complete CREATES for anyone who missed it in Sprint I.
+All 54 genuine Postman screenshots (six required HTTP codes for each of nine
+services) are saved under `screenshots/sprint2/postman/`. Unexpected 500s were
+demonstrated through temporary uncaught exceptions in disposable containers;
+the modified response helpers were restored and checked against merged Git
+source. Real dependency stops demonstrated 503s, followed by recovery.
+`evidence/faults/` retains actual safe server diagnostics.
+
+`evidence/docker-final/` records all nine image/container inspections, real
+stop/restart commands, final successful HTTP checks and persistence through
+container recreation. `evidence/enhancements/` contains fresh actual HTTP
+demonstrations of favorites ownership, configurable throttling, readiness,
+circuit recovery, analytics, version coexistence and recommendation rules.
+The normal rate-limit configuration was restored after its short demonstration.
+
+The named Sprint II Word report embeds 134 captioned figures beside explanations,
+including both sprints' genuine Git history and real generated-file contents.
+The table of contents is a populated automatic Word field. Full-size originals
+remain in Git; Postman crops in the report preserve the method/URL and actual
+response status/body without changing the screenshot content.
+
+External actions remain: TA invitations for NourSN2004, HusseinMoukalled and
+ranimtahmoush were still pending acceptance on December 2; complete CREATES for
+anyone who missed it in Sprint I. Only one team member uploads the five separate
+requested files to Moodle once, before December 4 at 23:59 Beirut time.
 
 The original Sprint I report remains byte-for-byte unchanged and recoverable
 alongside the tagged `sprint1-final` baseline. Moodle submission is by one team

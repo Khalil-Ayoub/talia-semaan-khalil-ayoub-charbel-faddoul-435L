@@ -1,0 +1,9 @@
+Command: docker compose stop incidents
+ Container security-sprint2-incidents-1 Stopping 
+ Container security-sprint2-incidents-1 Stopped 
+Observed Running=false after stop
+Command: docker compose up -d --no-deps --wait --wait-timeout 90 incidents
+ Container security-sprint2-incidents-1 Starting 
+ Container security-sprint2-incidents-1 Started 
+ Container security-sprint2-incidents-1 Waiting 
+ Container security-sprint2-incidents-1 Healthy 

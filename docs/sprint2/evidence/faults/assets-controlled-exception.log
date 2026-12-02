@@ -1,0 +1,46 @@
+assets-1  |  * Serving Flask app 'assets'
+assets-1  |  * Debug mode: off
+assets-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+assets-1  |  * Running on all addresses (0.0.0.0)
+assets-1  |  * Running on http://127.0.0.1:5002
+assets-1  |  * Running on http://172.18.0.6:5002
+assets-1  | [33mPress CTRL+C to quit[0m
+assets-1  | 172.18.0.1 - - [01/Dec/2026 18:44:22] "GET /khalil-ayoub/assets/3 HTTP/1.1" 200 -
+assets-1  |  * Serving Flask app 'assets'
+assets-1  |  * Debug mode: off
+assets-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+assets-1  |  * Running on all addresses (0.0.0.0)
+assets-1  |  * Running on http://127.0.0.1:5002
+assets-1  |  * Running on http://172.18.0.7:5002
+assets-1  | [33mPress CTRL+C to quit[0m
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:07:22] "GET /khalil-ayoub/assets HTTP/1.1" 200 -
+assets-1  | 172.18.0.10 - - [02/Dec/2026 19:07:23] "GET /khalil-ayoub/assets HTTP/1.1" 200 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:12:51] "[31m[1mGET /khalil-ayoub/assets HTTP/1.1[0m" 401 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:32:28] "[31m[1mGET /khalil-ayoub/assets HTTP/1.1[0m" 403 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:33:52] "[31m[1mGET /khalil-ayoub/assets/search?bad=1 HTTP/1.1[0m" 400 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:41:49] "[33mGET /khalil-ayoub/assets/999999 HTTP/1.1[0m" 404 -
+assets-1  |  * Serving Flask app 'assets'
+assets-1  |  * Debug mode: off
+assets-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+assets-1  |  * Running on all addresses (0.0.0.0)
+assets-1  |  * Running on http://127.0.0.1:5002
+assets-1  |  * Running on http://172.18.0.7:5002
+assets-1  | [33mPress CTRL+C to quit[0m
+assets-1  | [2026-12-02 19:42:34,811] ERROR in runtime: Unexpected service error
+assets-1  | Traceback (most recent call last):
+assets-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+assets-1  |     rv = self.dispatch_request()
+assets-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+assets-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+assets-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+assets-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+assets-1  |   File "/app/common/runtime.py", line 142, in wrapped
+assets-1  |     return func(*args, **kwargs)
+assets-1  |            ^^^^^^^^^^^^^^^^^^^^^
+assets-1  |   File "/app/part1/app.py", line 152, in all_records
+assets-1  |     return ok(rows_as_dicts(f'SELECT * FROM {service} ORDER BY id'))
+assets-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+assets-1  |   File "/app/common/runtime.py", line 197, in ok
+assets-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+assets-1  | RuntimeError: Controlled Sprint II fault injection
+assets-1  | 172.18.0.1 - - [02/Dec/2026 19:42:34] "[35m[1mGET /khalil-ayoub/assets HTTP/1.1[0m" 500 -

@@ -1,0 +1,44 @@
+playbooks-1  |  * Serving Flask app 'playbooks'
+playbooks-1  |  * Debug mode: off
+playbooks-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+playbooks-1  |  * Running on all addresses (0.0.0.0)
+playbooks-1  |  * Running on http://127.0.0.1:5009
+playbooks-1  |  * Running on http://172.18.0.5:5009
+playbooks-1  | [33mPress CTRL+C to quit[0m
+playbooks-1  |  * Serving Flask app 'playbooks'
+playbooks-1  |  * Debug mode: off
+playbooks-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+playbooks-1  |  * Running on all addresses (0.0.0.0)
+playbooks-1  |  * Running on http://127.0.0.1:5009
+playbooks-1  |  * Running on http://172.18.0.5:5009
+playbooks-1  | [33mPress CTRL+C to quit[0m
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:07:24] "GET /charbel-faddoul/playbooks HTTP/1.1" 200 -
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:27:44] "[31m[1mGET /charbel-faddoul/playbooks HTTP/1.1[0m" 401 -
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:29:17] "[31m[1mGET /charbel-faddoul/playbooks HTTP/1.1[0m" 403 -
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:37:08] "[31m[1mGET /charbel-faddoul/playbooks/0 HTTP/1.1[0m" 400 -
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:37:34] "[33mGET /charbel-faddoul/playbooks/999999 HTTP/1.1[0m" 404 -
+playbooks-1  |  * Serving Flask app 'playbooks'
+playbooks-1  |  * Debug mode: off
+playbooks-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+playbooks-1  |  * Running on all addresses (0.0.0.0)
+playbooks-1  |  * Running on http://127.0.0.1:5009
+playbooks-1  |  * Running on http://172.18.0.5:5009
+playbooks-1  | [33mPress CTRL+C to quit[0m
+playbooks-1  | [2026-12-02 19:50:16,070] ERROR in runtime: Unexpected service error
+playbooks-1  | Traceback (most recent call last):
+playbooks-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+playbooks-1  |     rv = self.dispatch_request()
+playbooks-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+playbooks-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+playbooks-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+playbooks-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+playbooks-1  |   File "/app/common/runtime.py", line 142, in wrapped
+playbooks-1  |     return func(*args, **kwargs)
+playbooks-1  |            ^^^^^^^^^^^^^^^^^^^^^
+playbooks-1  |   File "/app/part3/playbooks.py", line 62, in playbooks_list
+playbooks-1  |     return rt.ok(rows('SELECT * FROM playbooks ORDER BY id'))
+playbooks-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+playbooks-1  |   File "/app/common/runtime.py", line 197, in ok
+playbooks-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+playbooks-1  | RuntimeError: Controlled Sprint II fault injection
+playbooks-1  | 172.18.0.1 - - [02/Dec/2026 19:50:16] "[35m[1mGET /charbel-faddoul/playbooks HTTP/1.1[0m" 500 -

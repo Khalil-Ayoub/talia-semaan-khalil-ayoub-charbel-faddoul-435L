@@ -1,0 +1,53 @@
+threats-1  |  * Serving Flask app 'threats'
+threats-1  |  * Debug mode: off
+threats-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+threats-1  |  * Running on all addresses (0.0.0.0)
+threats-1  |  * Running on http://127.0.0.1:5004
+threats-1  |  * Running on http://172.18.0.7:5004
+threats-1  | [33mPress CTRL+C to quit[0m
+threats-1  |  * Serving Flask app 'threats'
+threats-1  |  * Debug mode: off
+threats-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+threats-1  |  * Running on all addresses (0.0.0.0)
+threats-1  |  * Running on http://127.0.0.1:5004
+threats-1  |  * Running on http://172.18.0.7:5004
+threats-1  | [33mPress CTRL+C to quit[0m
+threats-1  | 172.18.0.10 - - [01/Dec/2026 18:45:36] "GET /khalil-ayoub/threats HTTP/1.1" 200 -
+threats-1  |  * Serving Flask app 'threats'
+threats-1  |  * Debug mode: off
+threats-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+threats-1  |  * Running on all addresses (0.0.0.0)
+threats-1  |  * Running on http://127.0.0.1:5004
+threats-1  |  * Running on http://172.18.0.6:5004
+threats-1  | [33mPress CTRL+C to quit[0m
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:07:22] "GET /khalil-ayoub/threats HTTP/1.1" 200 -
+threats-1  | 172.18.0.10 - - [02/Dec/2026 19:07:23] "GET /khalil-ayoub/threats HTTP/1.1" 200 -
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:20:44] "[31m[1mGET /khalil-ayoub/threats HTTP/1.1[0m" 401 -
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:32:05] "[31m[1mGET /khalil-ayoub/threats HTTP/1.1[0m" 403 -
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:34:18] "[31m[1mGET /khalil-ayoub/threats/search?bad=1 HTTP/1.1[0m" 400 -
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:41:28] "[33mGET /khalil-ayoub/threats/999999 HTTP/1.1[0m" 404 -
+threats-1  |  * Serving Flask app 'threats'
+threats-1  |  * Debug mode: off
+threats-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+threats-1  |  * Running on all addresses (0.0.0.0)
+threats-1  |  * Running on http://127.0.0.1:5004
+threats-1  |  * Running on http://172.18.0.6:5004
+threats-1  | [33mPress CTRL+C to quit[0m
+threats-1  | [2026-12-02 19:44:28,641] ERROR in runtime: Unexpected service error
+threats-1  | Traceback (most recent call last):
+threats-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+threats-1  |     rv = self.dispatch_request()
+threats-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+threats-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+threats-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+threats-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+threats-1  |   File "/app/common/runtime.py", line 142, in wrapped
+threats-1  |     return func(*args, **kwargs)
+threats-1  |            ^^^^^^^^^^^^^^^^^^^^^
+threats-1  |   File "/app/part1/app.py", line 152, in all_records
+threats-1  |     return ok(rows_as_dicts(f'SELECT * FROM {service} ORDER BY id'))
+threats-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+threats-1  |   File "/app/common/runtime.py", line 197, in ok
+threats-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+threats-1  | RuntimeError: Controlled Sprint II fault injection
+threats-1  | 172.18.0.1 - - [02/Dec/2026 19:44:28] "[35m[1mGET /khalil-ayoub/threats HTTP/1.1[0m" 500 -

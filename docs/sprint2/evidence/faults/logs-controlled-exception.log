@@ -1,0 +1,65 @@
+logs-1  |  * Running on all addresses (0.0.0.0)
+logs-1  |  * Running on http://127.0.0.1:5005
+logs-1  |  * Running on http://172.18.0.2:5005
+logs-1  | [33mPress CTRL+C to quit[0m
+logs-1  | 172.18.0.3 - - [01/Dec/2026 18:45:07] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  |  * Serving Flask app 'logs'
+logs-1  |  * Debug mode: off
+logs-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+logs-1  |  * Running on all addresses (0.0.0.0)
+logs-1  |  * Running on http://127.0.0.1:5005
+logs-1  |  * Running on http://172.18.0.2:5005
+logs-1  | [33mPress CTRL+C to quit[0m
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:07:22] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:07:23] "GET /talia-semaan/logs HTTP/1.1" 200 -
+logs-1  | 172.18.0.10 - - [02/Dec/2026 19:07:23] "GET /talia-semaan/logs HTTP/1.1" 200 -
+logs-1  | 172.18.0.7 - - [02/Dec/2026 19:12:51] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.6 - - [02/Dec/2026 19:20:44] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:22:20] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:22:20] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:22:20] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:22:21] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:22:22] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.8 - - [02/Dec/2026 19:22:34] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:25:22] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.2 - - [02/Dec/2026 19:26:04] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:26:04] "[31m[1mGET /talia-semaan/logs HTTP/1.1[0m" 401 -
+logs-1  | 172.18.0.4 - - [02/Dec/2026 19:26:33] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.9 - - [02/Dec/2026 19:27:00] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.10 - - [02/Dec/2026 19:27:23] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.5 - - [02/Dec/2026 19:27:44] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.5 - - [02/Dec/2026 19:29:17] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.10 - - [02/Dec/2026 19:29:44] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.9 - - [02/Dec/2026 19:30:07] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.4 - - [02/Dec/2026 19:30:28] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.2 - - [02/Dec/2026 19:30:56] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:30:56] "[31m[1mGET /talia-semaan/logs HTTP/1.1[0m" 403 -
+logs-1  | 172.18.0.3 - - [02/Dec/2026 19:31:20] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.8 - - [02/Dec/2026 19:31:41] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.6 - - [02/Dec/2026 19:32:05] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.7 - - [02/Dec/2026 19:32:28] "[35m[1mPOST /talia-semaan/internal/logs HTTP/1.1[0m" 201 -
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:35:30] "[31m[1mGET /talia-semaan/logs/search?date=bad HTTP/1.1[0m" 400 -
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:40:07] "[33mGET /talia-semaan/logs/999999 HTTP/1.1[0m" 404 -
+logs-1  | 172.18.0.10 - - [02/Dec/2026 19:48:36] "GET /talia-semaan/logs HTTP/1.1" 200 -
+logs-1  |  * Serving Flask app 'logs'
+logs-1  |  * Debug mode: off
+logs-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+logs-1  |  * Running on all addresses (0.0.0.0)
+logs-1  |  * Running on http://127.0.0.1:5005
+logs-1  |  * Running on http://172.18.0.2:5005
+logs-1  | [33mPress CTRL+C to quit[0m
+logs-1  | [2026-12-02 19:52:07,890] ERROR in runtime: Unexpected service error
+logs-1  | Traceback (most recent call last):
+logs-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+logs-1  |     rv = self.dispatch_request()
+logs-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+logs-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+logs-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+logs-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+logs-1  |   File "/app/part2/logs.py", line 136, in list_logs
+logs-1  |     return success(service.list())
+logs-1  |            ^^^^^^^^^^^^^^^^^^^^^^^
+logs-1  |   File "/app/part2/core.py", line 39, in success
+logs-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+logs-1  | RuntimeError: Controlled Sprint II fault injection
+logs-1  | 172.18.0.1 - - [02/Dec/2026 19:52:07] "[35m[1mGET /talia-semaan/logs HTTP/1.1[0m" 500 -

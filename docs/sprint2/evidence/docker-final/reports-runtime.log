@@ -1,0 +1,12 @@
+reports-1  |  * Running on all addresses (0.0.0.0)
+reports-1  |  * Running on http://127.0.0.1:5006
+reports-1  |  * Running on http://172.18.0.10:5006
+reports-1  | [33mPress CTRL+C to quit[0m
+reports-1  | 172.18.0.1 - - [02/Dec/2026 20:02:23] "[35m[1mGET /charbel-faddoul/reports/summary HTTP/1.1[0m" 503 -
+reports-1  |  * Serving Flask app 'reports'
+reports-1  |  * Debug mode: off
+reports-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+reports-1  |  * Running on all addresses (0.0.0.0)
+reports-1  |  * Running on http://127.0.0.1:5006
+reports-1  |  * Running on http://172.18.0.10:5006
+reports-1  | [33mPress CTRL+C to quit[0m

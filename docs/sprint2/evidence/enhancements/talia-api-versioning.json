@@ -1,0 +1,105 @@
+{
+  "captured_utc": "2026-12-02T20:16:28.893059+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/notifications/user/7",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.03152700000009645,
+      "response": {
+        "status": "success",
+        "data": [
+          {
+            "id": 9,
+            "user_id": 7,
+            "title": "Incident assignment",
+            "message": "You are assigned incident 5: Evidence response recommendation",
+            "notification_type": "Incident Assignment",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-02T20:14:27Z",
+            "read_date": null
+          },
+          {
+            "id": 8,
+            "user_id": 7,
+            "title": "Incident assignment",
+            "message": "You are assigned incident 4: Evidence response-time sample",
+            "notification_type": "Incident Assignment",
+            "severity": "High",
+            "status": "Unread",
+            "creation_date": "2026-12-02T20:14:26Z",
+            "read_date": null
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/v2/notifications/user/7?page_size=1",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.023243399999955727,
+      "response": {
+        "status": "success",
+        "data": {
+          "api_version": 2,
+          "items": [
+            {
+              "id": 9,
+              "user_id": 7,
+              "title": "Incident assignment",
+              "message": "You are assigned incident 5: Evidence response recommendation",
+              "notification_type": "Incident Assignment",
+              "severity": "High",
+              "status": "Unread",
+              "creation_date": "2026-12-02T20:14:27Z",
+              "read_date": null,
+              "is_read": false
+            }
+          ],
+          "page": 1,
+          "page_size": 1,
+          "total": 2,
+          "has_next": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/v2/notifications/user/7?page=0",
+      "actor": "analyst",
+      "request_body": null,
+      "status": 400,
+      "elapsed_seconds": 0.029354000000239466,
+      "response": {
+        "status": "error",
+        "message": "page must be 1..1000000 and page_size 1..100"
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/v2/notifications/user/7",
+      "actor": "employee",
+      "request_body": null,
+      "status": 403,
+      "elapsed_seconds": 0.03737269999965065,
+      "response": {
+        "status": "error",
+        "message": "User does not have permission to perform this operation"
+      },
+      "retry_after": null
+    }
+  ]
+}

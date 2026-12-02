@@ -1,0 +1,45 @@
+incidents-1  |  * Serving Flask app 'incidents'
+incidents-1  |  * Debug mode: off
+incidents-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+incidents-1  |  * Running on all addresses (0.0.0.0)
+incidents-1  |  * Running on http://127.0.0.1:5003
+incidents-1  |  * Running on http://172.18.0.8:5003
+incidents-1  | [33mPress CTRL+C to quit[0m
+incidents-1  |  * Serving Flask app 'incidents'
+incidents-1  |  * Debug mode: off
+incidents-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+incidents-1  |  * Running on all addresses (0.0.0.0)
+incidents-1  |  * Running on http://127.0.0.1:5003
+incidents-1  |  * Running on http://172.18.0.9:5003
+incidents-1  | [33mPress CTRL+C to quit[0m
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:07:23] "GET /charbel-faddoul/incidents HTTP/1.1" 200 -
+incidents-1  | 172.18.0.10 - - [02/Dec/2026 19:07:23] "GET /charbel-faddoul/incidents HTTP/1.1" 200 -
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:27:00] "[31m[1mGET /charbel-faddoul/incidents HTTP/1.1[0m" 401 -
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:30:07] "[31m[1mGET /charbel-faddoul/incidents HTTP/1.1[0m" 403 -
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:36:21] "[31m[1mGET /charbel-faddoul/incidents/0 HTTP/1.1[0m" 400 -
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:39:16] "[33mGET /charbel-faddoul/incidents/999999 HTTP/1.1[0m" 404 -
+incidents-1  |  * Serving Flask app 'incidents'
+incidents-1  |  * Debug mode: off
+incidents-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+incidents-1  |  * Running on all addresses (0.0.0.0)
+incidents-1  |  * Running on http://127.0.0.1:5003
+incidents-1  |  * Running on http://172.18.0.9:5003
+incidents-1  | [33mPress CTRL+C to quit[0m
+incidents-1  | [2026-12-02 19:47:24,606] ERROR in runtime: Unexpected service error
+incidents-1  | Traceback (most recent call last):
+incidents-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+incidents-1  |     rv = self.dispatch_request()
+incidents-1  |          ^^^^^^^^^^^^^^^^^^^^^^^
+incidents-1  |   File "/usr/local/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+incidents-1  |     return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+incidents-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+incidents-1  |   File "/app/common/runtime.py", line 142, in wrapped
+incidents-1  |     return func(*args, **kwargs)
+incidents-1  |            ^^^^^^^^^^^^^^^^^^^^^
+incidents-1  |   File "/app/part3/incidents.py", line 50, in incidents_list
+incidents-1  |     return rt.ok(rows('SELECT * FROM incidents ORDER BY id'))
+incidents-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+incidents-1  |   File "/app/common/runtime.py", line 197, in ok
+incidents-1  |     raise RuntimeError("Controlled Sprint II fault injection")
+incidents-1  | RuntimeError: Controlled Sprint II fault injection
+incidents-1  | 172.18.0.1 - - [02/Dec/2026 19:47:24] "[35m[1mGET /charbel-faddoul/incidents HTTP/1.1[0m" 500 -

@@ -1,0 +1,339 @@
+{
+  "captured_utc": "2026-12-02T20:15:50.369765+00:00",
+  "source": "Actual local Docker HTTP execution",
+  "records": [
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.016745699999773933,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.016873999999916123,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "logs": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.006517800000438001,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.01390960000026098,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.006440099999963422,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.030083100000410923,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.008235499999500462,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 4.02165419999983,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "logs",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "users": false
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.008513799999491312,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 3.1343604000003324,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "notifications",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "users": false,
+            "logs": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.006704100000206381,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 4.018209300000308,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "users",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "logs": false
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/health",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.01175720000082947,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "alive": true
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 503,
+      "elapsed_seconds": 3.1582934999996723,
+      "response": {
+        "status": "error",
+        "data": {
+          "service": "notifications",
+          "ready": false,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": false
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.019025999999939813,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "users",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "logs": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "logs",
+      "method": "GET",
+      "url": "http://127.0.0.1:5005/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.027430100000856328,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "logs",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true
+          }
+        }
+      },
+      "retry_after": null
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "url": "http://127.0.0.1:5008/talia-semaan/ready",
+      "actor": "admin",
+      "request_body": null,
+      "status": 200,
+      "elapsed_seconds": 0.0281568000000334,
+      "response": {
+        "status": "success",
+        "data": {
+          "service": "notifications",
+          "ready": true,
+          "checks": {
+            "database": true,
+            "users": true,
+            "logs": true
+          }
+        }
+      },
+      "retry_after": null
+    }
+  ]
+}

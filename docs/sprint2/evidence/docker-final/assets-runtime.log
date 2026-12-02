@@ -1,0 +1,12 @@
+assets-1  | [33mPress CTRL+C to quit[0m
+assets-1  | 172.18.0.10 - - [02/Dec/2026 19:48:36] "GET /khalil-ayoub/assets HTTP/1.1" 200 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 20:04:19] "[35m[1mGET /khalil-ayoub/assets HTTP/1.1[0m" 503 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 20:08:16] "GET /khalil-ayoub/assets HTTP/1.1" 200 -
+assets-1  | 172.18.0.1 - - [02/Dec/2026 20:08:16] "GET /khalil-ayoub/assets/1 HTTP/1.1" 200 -
+assets-1  |  * Serving Flask app 'assets'
+assets-1  |  * Debug mode: off
+assets-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+assets-1  |  * Running on all addresses (0.0.0.0)
+assets-1  |  * Running on http://127.0.0.1:5002
+assets-1  |  * Running on http://172.18.0.7:5002
+assets-1  | [33mPress CTRL+C to quit[0m
