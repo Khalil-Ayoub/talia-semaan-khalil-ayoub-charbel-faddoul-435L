@@ -1,0 +1,41 @@
+Timer unit: 1e-07 s
+
+Total time: 0.348212 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\logs.py
+Function: register_log_routes.<locals>.list_logs at line 132
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   132                                               @blueprint.get("/logs")
+   133                                               def list_logs():
+   134         5        135.0     27.0      0.0          from part2.core import check_role
+   135         5    1291879.0 258375.8     37.1          check_role(_actor(), ADMIN_AUDITOR)
+   136         5    2190111.0 438022.2     62.9          return success(service.list())
+
+Total time: 0.136487 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\logs.py
+Function: LogService.list at line 44
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    44                                               def list(self) -> list[dict]:
+    45        10      33238.0   3323.8      2.4          with database() as connection:
+    46         5    1331633.0 266326.6     97.6              return [dict(row) for row in connection.execute("SELECT * FROM logs ORDER BY timestamp DESC, id DESC").fetchall()]
+
+Total time: 0 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186                                               cursor = db().cursor()
+   187                                               cursor.row_factory = None
+   188                                               try:
+   189                                                   cursor.execute(query, parameters)
+   190                                                   columns = tuple(column[0] for column in cursor.description)
+   191                                                   return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193                                                   cursor.close()
+

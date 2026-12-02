@@ -10,6 +10,7 @@ from flask import Blueprint, request
 from part2.core import (
     LOG_SEVERITIES, ApiProblem, database, internal_request_allowed, parse_json,
     principal, require_choice, require_text, success, utc_now, require_id,
+    query_dicts,
 )
 
 ADMIN_AUDITOR = ("Security Administrator", "Auditor")
@@ -43,7 +44,7 @@ class LogService:
 
     def list(self) -> list[dict]:
         with database() as connection:
-            return [dict(row) for row in connection.execute("SELECT * FROM logs ORDER BY timestamp DESC, id DESC").fetchall()]
+            return query_dicts(connection, "SELECT * FROM logs ORDER BY timestamp DESC, id DESC")
 
     def get(self, log_id: int) -> dict:
         with database() as connection:
@@ -89,13 +90,12 @@ class LogService:
             query += " WHERE " + " AND ".join(clauses)
         query += " ORDER BY timestamp DESC, id DESC"
         with database() as connection:
-            return [dict(row) for row in connection.execute(query, parameters).fetchall()]
+            return query_dicts(connection, query, parameters)
 
     def by_user(self, user_id: int) -> list[dict]:
         with database() as connection:
-            return [dict(row) for row in connection.execute(
-                "SELECT * FROM logs WHERE user_id = ? ORDER BY timestamp DESC, id DESC", (user_id,)
-            ).fetchall()]
+            return query_dicts(connection,
+                "SELECT * FROM logs WHERE user_id = ? ORDER BY timestamp DESC, id DESC", (user_id,))
 
     def delete(self, log_id: int) -> None:
         with database() as connection:

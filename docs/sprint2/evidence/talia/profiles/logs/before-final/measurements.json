@@ -1,0 +1,44 @@
+{
+  "service": "logs",
+  "owner": "Talia Semaan",
+  "date_utc": "2026-12-01T18:30:44.526617+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "records_per_fixture_table": 5000,
+  "requests_per_trial": 5,
+  "trials_seconds": [
+    0.3042719000004581,
+    0.38505330000043614,
+    0.40026639999996405,
+    0.2806931999984954,
+    0.2872596999986854,
+    0.2849315999992541,
+    0.25683829999979935,
+    0.2673986999980116,
+    0.26438899999993737,
+    0.26046280000082334,
+    0.2728597000023001,
+    0.2585103000019444,
+    0.2717407000018284,
+    0.2922827000002144,
+    0.28102099999887287
+  ],
+  "median_seconds": 0.2806931999984954,
+  "response_bytes_per_trial": 4445490,
+  "memory_peak_mib": 57.578125,
+  "memory_increase_mib": 4.40234375,
+  "endpoint": "/talia-semaan/logs",
+  "dependencies": "Separate real HTTP service processes; real password login",
+  "memory_scope": "Foreground target service/harness RSS; dependency child processes excluded",
+  "workload_sha256": "54a6f47f2fb10608aba05e7288a74c3930a93c48af094f56f3e0b2e30941494a",
+  "source_sha256": {
+    "common/runtime.py": "a90f5b4fc5cb3c206e947755fffa73788b9091c75baa114d108bf81b895ca791",
+    "part2/app.py": "2dfea4dd8f1029baa2c5ea084e75384301ceb50c1327317b245e05362de10e4f",
+    "part2/logs.py": "1d18abd3b9a37359152e14eb7e108b8b1c180cd942d19ada8c40516e55330f5e"
+  },
+  "tools": {
+    "Flask": "3.1.3",
+    "requests": "2.34.2",
+    "line-profiler": "5.1.0",
+    "memory-profiler": "0.61.0"
+  }
+}

@@ -1,0 +1,48 @@
+         56567 function calls (56507 primitive calls) in 0.381 seconds
+
+   Ordered by: cumulative time
+   List reduced from 318 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.381    0.381 profile_service.py:120(workload)
+        5    0.000    0.000    0.380    0.076 test.py:1163(get)
+        5    0.001    0.000    0.380    0.076 testing.py:204(open)
+        5    0.000    0.000    0.377    0.075 test.py:1062(open)
+        5    0.000    0.000    0.376    0.075 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.375    0.075 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.375    0.075 app.py:1529(__call__)
+        5    0.000    0.000    0.375    0.075 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.373    0.075 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.372    0.074 app.py:879(dispatch_request)
+        5    0.006    0.001    0.372    0.074 users.py:194(list_users)
+        5    0.000    0.000    0.226    0.045 users.py:142(list_users)
+        5    0.000    0.000    0.133    0.027 core.py:38(success)
+        5    0.000    0.000    0.133    0.027 __init__.py:138(jsonify)
+        5    0.005    0.001    0.133    0.027 provider.py:189(response)
+        5    0.000    0.000    0.124    0.025 provider.py:166(dumps)
+        5    0.002    0.000    0.124    0.025 __init__.py:183(dumps)
+        5    0.000    0.000    0.122    0.024 encoder.py:183(encode)
+        5    0.119    0.024    0.119    0.024 encoder.py:205(iterencode)
+        5    0.015    0.003    0.116    0.023 users.py:144(<listcomp>)
+        5    0.104    0.021    0.104    0.021 {method 'fetchall' of 'sqlite3.Cursor' objects}
+    25000    0.018    0.000    0.101    0.000 users.py:23(safe_user)
+    25000    0.083    0.000    0.083    0.000 users.py:25(<dictcomp>)
+        5    0.000    0.000    0.007    0.001 users.py:168(_actor)
+       50    0.000    0.000    0.006    0.000 {built-in method builtins.next}
+       20    0.000    0.000    0.006    0.000 core.py:86(database)
+       20    0.005    0.000    0.005    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+       10    0.000    0.000    0.004    0.000 contextlib.py:132(__enter__)
+       10    0.000    0.000    0.004    0.000 core.py:76(get_db)
+       10    0.000    0.000    0.004    0.000 response.py:144(__init__)
+        5    0.000    0.000    0.004    0.001 core.py:249(principal)
+        5    0.000    0.000    0.003    0.001 core.py:142(token_user)
+        5    0.000    0.000    0.003    0.001 response.py:289(set_data)
+  165/155    0.003    0.000    0.003    0.000 {method 'encode' of 'str' objects}
+       70    0.003    0.000    0.003    0.000 {method 'join' of 'str' objects}
+        5    0.001    0.000    0.002    0.000 testing.py:193(_request_from_builder_args)
+       10    0.002    0.000    0.002    0.000 {built-in method _sqlite3.connect}
+       10    0.000    0.000    0.002    0.000 contextlib.py:141(__exit__)
+       10    0.002    0.000    0.002    0.000 {method 'close' of 'sqlite3.Connection' objects}
+       10    0.000    0.000    0.001    0.000 wsgi.py:31(get_current_url)
+
+

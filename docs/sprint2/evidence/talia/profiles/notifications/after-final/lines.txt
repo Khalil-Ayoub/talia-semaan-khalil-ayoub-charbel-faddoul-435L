@@ -1,0 +1,44 @@
+Timer unit: 1e-07 s
+
+Total time: 0.35168 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\notifications.py
+Function: register_notification_routes.<locals>.list_notifications at line 183
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   183                                               @blueprint.get("/notifications/user/<int:user_id>")
+   184                                               def list_notifications(user_id: int):
+   185         5        173.0     34.6      0.0          from part2.core import check_role
+   186         5    1264371.0 252874.2     36.0          actor = _actor()
+   187         5        176.0     35.2      0.0          if not _can_view(actor, user_id):
+   188                                                       check_role(actor, READ_ANY)
+   189         5    2252080.0 450416.0     64.0          return success(service.list_for_user(user_id))
+
+Total time: 0.127765 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\notifications.py
+Function: NotificationService.list_for_user at line 52
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    52                                               def list_for_user(self, user_id: int) -> list[dict]:
+    53        10      33215.0   3321.5      2.6          with database() as connection:
+    54        10    1244410.0 124441.0     97.4              return query_dicts(connection,
+    55         5         23.0      4.6      0.0                  "SELECT * FROM notifications WHERE user_id = ? ORDER BY creation_date DESC, id DESC", (user_id,))
+
+Total time: 0 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186                                               cursor = db().cursor()
+   187                                               cursor.row_factory = None
+   188                                               try:
+   189                                                   cursor.execute(query, parameters)
+   190                                                   columns = tuple(column[0] for column in cursor.description)
+   191                                                   return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193                                                   cursor.close()
+

@@ -1,0 +1,42 @@
+Timer unit: 1e-07 s
+
+Total time: 0.234195 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\users.py
+Function: register_user_routes.<locals>.list_users at line 195
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   195                                               @blueprint.get("/users")
+   196                                               def list_users():
+   197         5      60372.0  12074.4      2.6          check_role(_actor(), READ_USERS)
+   198         5    2281579.0 456315.8     97.4          return success(service.list_users())
+
+Total time: 0.126366 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\part2\users.py
+Function: UserService.list_users at line 143
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   143                                               def list_users(self) -> list[dict[str, Any]]:
+   144        10      28814.0   2881.4      2.3          with database() as connection:
+   145        10    1234824.0 123482.4     97.7              return query_dicts(connection,
+   146         5         23.0      4.6      0.0                  "SELECT id,full_name,username,email,department,role,account_status,created_date,last_login_date "
+   147                                                           "FROM users WHERE deleted_at IS NULL ORDER BY id")
+
+Total time: 0 s
+File: C:\Users\Admin\Desktop\Khalil AUB\Fall 2026\EECE 435L\talia semaan-khalil ayoub-charbel faddoul\common\runtime.py
+Function: rows_as_dicts at line 184
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   184                                           def rows_as_dicts(query, parameters=()):
+   185                                               """Convert result tuples once, avoiding repeated sqlite3.Row name lookups."""
+   186                                               cursor = db().cursor()
+   187                                               cursor.row_factory = None
+   188                                               try:
+   189                                                   cursor.execute(query, parameters)
+   190                                                   columns = tuple(column[0] for column in cursor.description)
+   191                                                   return [dict(zip(columns, row)) for row in cursor]
+   192                                               finally:
+   193                                                   cursor.close()
+

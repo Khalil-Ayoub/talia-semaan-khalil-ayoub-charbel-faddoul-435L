@@ -11,6 +11,7 @@ from part2.core import (
     NOTIFICATION_STATUSES, NOTIFICATION_TYPES, SEVERITIES, ApiProblem,
     database, internal_request_allowed, parse_json, principal, require_choice,
     require_text, success, utc_now, require_id,
+    query_dicts,
 )
 
 ADMIN = ("Security Administrator",)
@@ -50,9 +51,8 @@ class NotificationService:
 
     def list_for_user(self, user_id: int) -> list[dict]:
         with database() as connection:
-            return [dict(row) for row in connection.execute(
-                "SELECT * FROM notifications WHERE user_id = ? ORDER BY creation_date DESC, id DESC", (user_id,)
-            ).fetchall()]
+            return query_dicts(connection,
+                "SELECT * FROM notifications WHERE user_id = ? ORDER BY creation_date DESC, id DESC", (user_id,))
 
     def get(self, notification_id: int) -> dict:
         with database() as connection:
@@ -118,7 +118,7 @@ class NotificationService:
             sql += " WHERE " + " AND ".join(clauses)
         sql += " ORDER BY creation_date DESC, id DESC"
         with database() as connection:
-            return [dict(row) for row in connection.execute(sql, parameters).fetchall()]
+            return query_dicts(connection, sql, parameters)
 
     def delete(self, notification_id: int, actor_id: int | None = None) -> None:
         notification = self.get(notification_id)
@@ -141,6 +141,29 @@ def _can_view(user: dict, recipient_id: int) -> bool:
 
 def register_notification_routes(blueprint: Blueprint) -> None:
     service = NotificationService()
+
+    @blueprint.get('/v2/notifications/user/<int:user_id>')
+    def list_notifications_v2(user_id: int):
+        from part2.core import check_role
+        actor = _actor()
+        if not _can_view(actor, user_id):
+            check_role(actor, READ_ANY)
+        if set(request.args) - {'page', 'page_size'}:
+            raise ApiProblem(400, 'Only page and page_size are supported')
+        try:
+            page = int(request.args.get('page', '1'))
+            page_size = int(request.args.get('page_size', '20'))
+            if not 1 <= page <= 1000000 or not 1 <= page_size <= 100:
+                raise ValueError
+        except ValueError:
+            raise ApiProblem(400, 'page must be 1..1000000 and page_size 1..100') from None
+        with database() as connection:
+            total = connection.execute('SELECT count(*) FROM notifications WHERE user_id=?', (user_id,)).fetchone()[0]
+            rows = connection.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY creation_date DESC,id DESC LIMIT ? OFFSET ?',
+                (user_id, page_size, (page-1)*page_size))
+            items = [dict(row, is_read=row['status'] == 'Read') for row in rows]
+        return success({'api_version': 2, 'items': items, 'page': page, 'page_size': page_size,
+                        'total': total, 'has_next': page*page_size < total})
 
     @blueprint.post("/internal/notifications")
     def internal_create():

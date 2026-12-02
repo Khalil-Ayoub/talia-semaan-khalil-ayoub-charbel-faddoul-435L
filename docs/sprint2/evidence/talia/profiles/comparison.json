@@ -1,0 +1,26 @@
+[
+  {
+    "service": "users",
+    "before_seconds": 0.2558805000007851,
+    "after_seconds": 0.20924580000064452,
+    "reduction_percent": 18.23,
+    "before_peak_mib": 59.7421875,
+    "after_peak_mib": 59.05078125
+  },
+  {
+    "service": "logs",
+    "before_seconds": 0.2806931999984954,
+    "after_seconds": 0.2511220000014873,
+    "reduction_percent": 10.54,
+    "before_peak_mib": 57.578125,
+    "after_peak_mib": 58.234375
+  },
+  {
+    "service": "notifications",
+    "before_seconds": 0.37849909999931697,
+    "after_seconds": 0.27703529999780585,
+    "reduction_percent": 26.81,
+    "before_peak_mib": 58.3515625,
+    "after_peak_mib": 58.84765625
+  }
+]

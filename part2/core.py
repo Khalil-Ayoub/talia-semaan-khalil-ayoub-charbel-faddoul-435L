@@ -83,6 +83,18 @@ def get_db() -> sqlite3.Connection:
     return connection
 
 
+def query_dicts(connection, query, parameters=()):
+    """Build one response list directly from tuples, without a second fetchall list."""
+    cursor = connection.cursor()
+    cursor.row_factory = None
+    try:
+        cursor.execute(query, parameters)
+        columns = tuple(column[0] for column in cursor.description)
+        return [dict(zip(columns, row)) for row in cursor]
+    finally:
+        cursor.close()
+
+
 @contextmanager
 def database():
     connection = get_db()
@@ -120,8 +132,19 @@ def _decode(value: str) -> bytes:
     return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
 
 
+def token_signing_keys() -> tuple[str, ...]:
+    """Separate token signing from internal HTTP authentication; allow rotation."""
+    current = os.environ.get('TOKEN_SIGNING_KEY')
+    if current is None:
+        current = service_secret()  # preserve existing Sprint I local setup
+    previous = os.environ.get('PREVIOUS_TOKEN_SIGNING_KEY', '')
+    if len(current) < 32 or (previous and len(previous) < 32):
+        raise ApiProblem(503, 'Token signing keys must contain at least 32 characters')
+    return (current, previous) if previous and previous != current else (current,)
+
+
 def issue_token(user_id: int) -> str:
-    secret = service_secret().encode("utf-8")
+    secret = token_signing_keys()[0].encode("utf-8")
     claims = {"sub": user_id, "exp": int((datetime.now(timezone.utc) + timedelta(hours=8)).timestamp())}
     payload = _encode(json.dumps(claims, separators=(",", ":")).encode("utf-8"))
     signature = _encode(hmac.new(secret, payload.encode("ascii"), hashlib.sha256).digest())
@@ -131,8 +154,11 @@ def issue_token(user_id: int) -> str:
 def token_user(connection: sqlite3.Connection, token: str) -> dict[str, Any]:
     try:
         payload, signature = token.split(".", 1)
-        expected = _encode(hmac.new(service_secret().encode("utf-8"), payload.encode("ascii"), hashlib.sha256).digest())
-        if not hmac.compare_digest(signature, expected):
+        accepted = False
+        for key in token_signing_keys():
+            expected = _encode(hmac.new(key.encode('utf-8'), payload.encode('ascii'), hashlib.sha256).digest())
+            accepted = hmac.compare_digest(signature, expected) or accepted
+        if not accepted:
             raise ValueError
         claims = json.loads(_decode(payload))
         if not isinstance(claims.get("sub"), int) or claims["exp"] <= int(datetime.now(timezone.utc).timestamp()):
