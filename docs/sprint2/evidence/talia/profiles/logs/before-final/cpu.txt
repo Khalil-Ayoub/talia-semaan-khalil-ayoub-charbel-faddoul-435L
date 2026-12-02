@@ -1,0 +1,48 @@
+         29622 function calls (29532 primitive calls) in 0.282 seconds
+
+   Ordered by: cumulative time
+   List reduced from 671 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.282    0.282 profile_service.py:120(workload)
+        5    0.000    0.000    0.281    0.056 test.py:1163(get)
+        5    0.000    0.000    0.281    0.056 testing.py:204(open)
+        5    0.000    0.000    0.279    0.056 test.py:1062(open)
+        5    0.000    0.000    0.279    0.056 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.278    0.056 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.278    0.056 app.py:1529(__call__)
+        5    0.000    0.000    0.278    0.056 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.276    0.055 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.275    0.055 app.py:879(dispatch_request)
+        5    0.003    0.001    0.275    0.055 logs.py:132(list_logs)
+        5    0.000    0.000    0.112    0.022 logs.py:44(list)
+        5    0.000    0.000    0.091    0.018 logs.py:107(_actor)
+        5    0.000    0.000    0.091    0.018 core.py:249(principal)
+        5    0.000    0.000    0.090    0.018 core.py:189(verify_remote_token)
+        5    0.000    0.000    0.090    0.018 api.py:117(post)
+        5    0.000    0.000    0.090    0.018 api.py:24(request)
+        5    0.000    0.000    0.089    0.018 sessions.py:557(request)
+        5    0.000    0.000    0.077    0.015 sessions.py:752(send)
+        5    0.000    0.000    0.075    0.015 adapters.py:634(send)
+        5    0.000    0.000    0.071    0.014 connectionpool.py:598(urlopen)
+        5    0.000    0.000    0.070    0.014 connectionpool.py:383(_make_request)
+        5    0.000    0.000    0.069    0.014 core.py:38(success)
+        5    0.000    0.000    0.069    0.014 __init__.py:138(jsonify)
+        5    0.002    0.000    0.069    0.014 provider.py:189(response)
+       10    0.000    0.000    0.066    0.007 __init__.py:183(dumps)
+        5    0.000    0.000    0.066    0.013 provider.py:166(dumps)
+       10    0.000    0.000    0.066    0.007 encoder.py:183(encode)
+       10    0.065    0.007    0.065    0.007 encoder.py:205(iterencode)
+        5    0.000    0.000    0.059    0.012 connection.py:491(request)
+       10    0.000    0.000    0.058    0.006 client.py:967(send)
+        5    0.000    0.000    0.057    0.011 client.py:1266(endheaders)
+        5    0.000    0.000    0.057    0.011 client.py:1028(_send_output)
+        5    0.000    0.000    0.057    0.011 connection.py:397(connect)
+        5    0.000    0.000    0.057    0.011 connection.py:233(_new_conn)
+        5    0.000    0.000    0.057    0.011 connection.py:27(create_connection)
+        5    0.056    0.011    0.056    0.011 {method 'connect' of '_socket.socket' objects}
+        5    0.053    0.011    0.053    0.011 {method 'fetchall' of 'sqlite3.Cursor' objects}
+        5    0.037    0.007    0.037    0.007 logs.py:46(<listcomp>)
+       10    0.018    0.002    0.018    0.002 {method 'execute' of 'sqlite3.Connection' objects}
+
+

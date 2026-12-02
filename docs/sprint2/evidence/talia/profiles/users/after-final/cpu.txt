@@ -1,0 +1,48 @@
+         6627 function calls (6567 primitive calls) in 0.246 seconds
+
+   Ordered by: cumulative time
+   List reduced from 320 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.246    0.246 profile_service.py:120(workload)
+        5    0.000    0.000    0.245    0.049 test.py:1163(get)
+        5    0.000    0.000    0.245    0.049 testing.py:204(open)
+        5    0.000    0.000    0.243    0.049 test.py:1062(open)
+        5    0.000    0.000    0.243    0.049 test.py:984(run_wsgi_app)
+        5    0.000    0.000    0.242    0.048 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    0.242    0.048 app.py:1529(__call__)
+        5    0.000    0.000    0.242    0.048 app.py:1479(wsgi_app)
+        5    0.000    0.000    0.240    0.048 app.py:904(full_dispatch_request)
+        5    0.000    0.000    0.239    0.048 app.py:879(dispatch_request)
+        5    0.005    0.001    0.239    0.048 users.py:195(list_users)
+        5    0.000    0.000    0.126    0.025 users.py:143(list_users)
+        5    0.000    0.000    0.123    0.025 core.py:86(query_dicts)
+        5    0.121    0.024    0.121    0.024 core.py:93(<listcomp>)
+        5    0.000    0.000    0.102    0.020 core.py:38(success)
+        5    0.000    0.000    0.102    0.020 __init__.py:138(jsonify)
+        5    0.004    0.001    0.102    0.020 provider.py:189(response)
+        5    0.000    0.000    0.095    0.019 provider.py:166(dumps)
+        5    0.001    0.000    0.095    0.019 __init__.py:183(dumps)
+        5    0.000    0.000    0.094    0.019 encoder.py:183(encode)
+        5    0.091    0.018    0.091    0.018 encoder.py:205(iterencode)
+        5    0.000    0.000    0.006    0.001 users.py:169(_actor)
+       50    0.000    0.000    0.006    0.000 {built-in method builtins.next}
+       20    0.000    0.000    0.006    0.000 core.py:98(database)
+       10    0.000    0.000    0.004    0.000 contextlib.py:132(__enter__)
+       10    0.000    0.000    0.004    0.000 core.py:76(get_db)
+        5    0.000    0.000    0.003    0.001 core.py:261(principal)
+        5    0.000    0.000    0.003    0.001 core.py:154(token_user)
+       10    0.000    0.000    0.003    0.000 response.py:144(__init__)
+       70    0.003    0.000    0.003    0.000 {method 'join' of 'str' objects}
+       15    0.002    0.000    0.002    0.000 {method 'execute' of 'sqlite3.Connection' objects}
+  165/155    0.002    0.000    0.002    0.000 {method 'encode' of 'str' objects}
+        5    0.000    0.000    0.002    0.000 response.py:289(set_data)
+        5    0.002    0.000    0.002    0.000 {method 'execute' of 'sqlite3.Cursor' objects}
+        5    0.000    0.000    0.002    0.000 testing.py:193(_request_from_builder_args)
+       10    0.001    0.000    0.002    0.000 {built-in method _sqlite3.connect}
+       10    0.000    0.000    0.001    0.000 contextlib.py:141(__exit__)
+       10    0.001    0.000    0.001    0.000 {method 'close' of 'sqlite3.Connection' objects}
+       10    0.000    0.000    0.001    0.000 wsgi.py:31(get_current_url)
+       10    0.000    0.000    0.001    0.000 pathlib.py:1230(exists)
+
+

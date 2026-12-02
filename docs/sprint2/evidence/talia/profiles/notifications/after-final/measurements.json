@@ -1,0 +1,44 @@
+{
+  "service": "notifications",
+  "owner": "Talia Semaan",
+  "date_utc": "2026-12-01T18:36:09.582664+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "records_per_fixture_table": 5000,
+  "requests_per_trial": 5,
+  "trials_seconds": [
+    0.3527715000018361,
+    0.41800570000123116,
+    0.2913942000013776,
+    0.2661555999984557,
+    0.2745026000011421,
+    0.30492729999969015,
+    0.3134247999987565,
+    0.30356100000062725,
+    0.3006176000017149,
+    0.2494756000014604,
+    0.2506517999972857,
+    0.2407201999994868,
+    0.26542029999836814,
+    0.2671111000017845,
+    0.27703529999780585
+  ],
+  "median_seconds": 0.27703529999780585,
+  "response_bytes_per_trial": 5364080,
+  "memory_peak_mib": 58.84765625,
+  "memory_increase_mib": 5.64453125,
+  "endpoint": "/talia-semaan/notifications/user/1",
+  "dependencies": "Separate real HTTP service processes; real password login",
+  "memory_scope": "Foreground target service/harness RSS; dependency child processes excluded",
+  "workload_sha256": "54a6f47f2fb10608aba05e7288a74c3930a93c48af094f56f3e0b2e30941494a",
+  "source_sha256": {
+    "common/runtime.py": "a90f5b4fc5cb3c206e947755fffa73788b9091c75baa114d108bf81b895ca791",
+    "part2/app.py": "16c9ac2b89c98a0d6c15920cff6257ab65db31b419525b78534087801bff9a7a",
+    "part2/notifications.py": "529ee7c724f272338b1dac5872a89dc6b183179a16cf46e1f2a81423a67c5241"
+  },
+  "tools": {
+    "Flask": "3.1.3",
+    "requests": "2.34.2",
+    "line-profiler": "5.1.0",
+    "memory-profiler": "0.61.0"
+  }
+}

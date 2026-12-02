@@ -12,6 +12,7 @@ from part2.core import (
     ACCOUNT_STATUSES, EMAIL_PATTERN, ROLES, ApiProblem, audit, check_role,
     database, failure, issue_token, parse_json, principal, require_choice, require_text,
     success, token_user, utc_now,
+    query_dicts,
 )
 
 ADMIN = ("Security Administrator",)
@@ -141,9 +142,9 @@ class UserService:
 
     def list_users(self) -> list[dict[str, Any]]:
         with database() as connection:
-            return [safe_user(row) for row in connection.execute(
-                "SELECT * FROM users WHERE deleted_at IS NULL ORDER BY id"
-            ).fetchall()]
+            return query_dicts(connection,
+                "SELECT id,full_name,username,email,department,role,account_status,created_date,last_login_date "
+                "FROM users WHERE deleted_at IS NULL ORDER BY id")
 
     def set_role(self, user_id: int, role: str, actor: dict[str, Any]) -> dict[str, Any]:
         check_role(actor, ADMIN)

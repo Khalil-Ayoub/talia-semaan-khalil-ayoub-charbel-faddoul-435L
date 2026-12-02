@@ -53,8 +53,11 @@ def create_app(service: str) -> Flask:
     if service not in REGISTRARS:
         raise ValueError("service must be users, logs, or notifications")
     app = _shared_app(service)
+    app.json.sort_keys = False
     blueprint = Blueprint(f"part2_{service}", __name__)
     REGISTRARS[service](blueprint)
+    from part2.health import register_health_routes
+    register_health_routes(blueprint, service)
     app.register_blueprint(blueprint, url_prefix=_prefix())
 
     @app.before_request
