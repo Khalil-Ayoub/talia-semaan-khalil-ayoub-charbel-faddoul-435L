@@ -1,4 +1,13 @@
-# Sprint II validation status — December 1, 2026
+# Sprint II validation status — December 2, 2026
+
+PR #5 (Charbel-Faddoul) and PR #6 (taliasemaan) were verified against all 78
+files in each prepared handoff and merged into `sprint2`, retaining both
+students' original commits. No content differences, missing files or unexpected
+files were found; text line-ending normalization was the only byte difference.
+The merged version again passed 162 tests and 5 subtests, and all nine actual
+Docker HTTP smoke checks. The shared Compose update now points each service
+to its owned Dockerfile and supplies the separate token signing configuration.
+Post-merge evidence is under `evidence/integration/merged-check/`.
 
 The current combined working tree passed **162 tests and 5 subtests**, with no
 failures or skips, using `python -m pytest tests -q`. The original real-HTTP
@@ -34,13 +43,9 @@ excluded from the exported evidence and student handoffs.
 
 ## Still required before submission
 
-- Talia and Charbel must push their prepared owned changes from their respective
-  accounts; review and merge their PRs into `sprint2` before the strict deadline.
-- Publish the final shared Compose update after those owned Dockerfiles are on
-  the branch. The current integrated Compose configuration is tested locally.
 - Capture genuine execution and generated-file screenshots, including the
-  required Postman statuses for every service. Computer/browser control currently
-  fails to initialize; no synthetic screenshots have been substituted.
+  required Postman statuses for every service. Computer/browser control now
+  initializes successfully; evidence capture is in progress.
 - Finish the named Sprint II Word report, embedding screenshots next to the
   explanation and captioning each with owner, service, requirement and operation.
 - Capture both Git history images after the teammates' Sprint II contributions

@@ -2,6 +2,8 @@ name: security-sprint2
 
 x-environment: &environment
   SERVICE_SECRET: ${SERVICE_SECRET:?Run python scripts/create_local_env.py first}
+  TOKEN_SIGNING_KEY: ${TOKEN_SIGNING_KEY:?Generate a separate token signing key in .env}
+  PREVIOUS_TOKEN_SIGNING_KEY: ${PREVIOUS_TOKEN_SIGNING_KEY:-}
   PROJECT_DB: /data/project.db
   USERS_BASE_URL: http://users:5001
   LOGS_BASE_URL: http://logs:5005
@@ -17,7 +19,7 @@ services:
   users:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part2/users/Dockerfile
     image: security-sprint2-users:local
     command: ["users"]
     environment: *environment
@@ -39,7 +41,7 @@ services:
   logs:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part2/logs/Dockerfile
     image: security-sprint2-logs:local
     command: ["logs"]
     environment: *environment
@@ -58,7 +60,7 @@ services:
   notifications:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part2/notifications/Dockerfile
     image: security-sprint2-notifications:local
     command: ["notifications"]
     environment: *environment
@@ -162,7 +164,7 @@ services:
   incidents:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part3/incidents/Dockerfile
     image: security-sprint2-incidents:local
     command: ["incidents"]
     environment: *environment
@@ -190,7 +192,7 @@ services:
   reports:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part3/reports/Dockerfile
     image: security-sprint2-reports:local
     command: ["reports"]
     environment: *environment
@@ -222,7 +224,7 @@ services:
   playbooks:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: part3/playbooks/Dockerfile
     image: security-sprint2-playbooks:local
     command: ["playbooks"]
     environment: *environment

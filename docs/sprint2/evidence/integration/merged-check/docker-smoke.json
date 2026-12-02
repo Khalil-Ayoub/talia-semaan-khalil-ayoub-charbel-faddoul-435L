@@ -1,0 +1,105 @@
+{
+  "containers": [
+    {
+      "Service": "assets",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-assets:local",
+      "Ports": "127.0.0.1:5002->5002/tcp"
+    },
+    {
+      "Service": "incidents",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-incidents:local",
+      "Ports": "127.0.0.1:5003->5003/tcp"
+    },
+    {
+      "Service": "logs",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-logs:local",
+      "Ports": "127.0.0.1:5005->5005/tcp"
+    },
+    {
+      "Service": "notifications",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-notifications:local",
+      "Ports": "127.0.0.1:5008->5008/tcp"
+    },
+    {
+      "Service": "playbooks",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-playbooks:local",
+      "Ports": "127.0.0.1:5009->5009/tcp"
+    },
+    {
+      "Service": "reports",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-reports:local",
+      "Ports": "127.0.0.1:5006->5006/tcp"
+    },
+    {
+      "Service": "threats",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-threats:local",
+      "Ports": "127.0.0.1:5004->5004/tcp"
+    },
+    {
+      "Service": "users",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-users:local",
+      "Ports": "127.0.0.1:5001->5001/tcp"
+    },
+    {
+      "Service": "vulnerabilities",
+      "State": "running",
+      "Health": "healthy",
+      "Image": "security-sprint2-vulnerabilities:local",
+      "Ports": "127.0.0.1:5007->5007/tcp"
+    }
+  ],
+  "http_checks": [
+    {
+      "service": "assets",
+      "status": 200
+    },
+    {
+      "service": "threats",
+      "status": 200
+    },
+    {
+      "service": "vulnerabilities",
+      "status": 200
+    },
+    {
+      "service": "users",
+      "status": 200
+    },
+    {
+      "service": "logs",
+      "status": 200
+    },
+    {
+      "service": "notifications",
+      "status": 200
+    },
+    {
+      "service": "incidents",
+      "status": 200
+    },
+    {
+      "service": "reports",
+      "status": 200
+    },
+    {
+      "service": "playbooks",
+      "status": 200
+    }
+  ]
+}
