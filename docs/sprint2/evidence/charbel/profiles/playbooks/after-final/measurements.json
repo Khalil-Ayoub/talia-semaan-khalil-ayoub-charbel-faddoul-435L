@@ -1,0 +1,44 @@
+{
+  "service": "playbooks",
+  "owner": "Charbel Faddoul",
+  "date_utc": "2026-12-01T18:37:35.364720+00:00",
+  "python": "3.11.1 (tags/v3.11.1:a7a450f, Dec  6 2022, 19:58:39) [MSC v.1934 64 bit (AMD64)]",
+  "records_per_fixture_table": 5000,
+  "requests_per_trial": 5,
+  "trials_seconds": [
+    0.3638162999995984,
+    0.35709480000150506,
+    0.3530353999994986,
+    0.36824170000181766,
+    0.32316159999754746,
+    0.35066939999887836,
+    0.34842050000224845,
+    0.32201699999859557,
+    0.3932267000018328,
+    0.3507304999984626,
+    0.3415816000015184,
+    0.3743494999980612,
+    0.3524756000006164,
+    0.4016029999984312,
+    0.36435400000118534
+  ],
+  "median_seconds": 0.3530353999994986,
+  "response_bytes_per_trial": 6823410,
+  "memory_peak_mib": 60.046875,
+  "memory_increase_mib": 5.94921875,
+  "endpoint": "/charbel-faddoul/playbooks/1",
+  "dependencies": "Separate real HTTP service processes; real password login",
+  "memory_scope": "Foreground target service/harness RSS; dependency child processes excluded",
+  "workload_sha256": "54a6f47f2fb10608aba05e7288a74c3930a93c48af094f56f3e0b2e30941494a",
+  "source_sha256": {
+    "common/runtime.py": "a90f5b4fc5cb3c206e947755fffa73788b9091c75baa114d108bf81b895ca791",
+    "part3/app.py": "1f05330e2ba276dd9932f158136496e1d055054fd4bf2fd0fdbb6a70f9ed7f98",
+    "part3/playbooks.py": "b3dabd4cac45f5aec9b9d5d8c80d895914ff14eb48df5112f7ff9beb77cd683b"
+  },
+  "tools": {
+    "Flask": "3.1.3",
+    "requests": "2.34.2",
+    "line-profiler": "5.1.0",
+    "memory-profiler": "0.61.0"
+  }
+}

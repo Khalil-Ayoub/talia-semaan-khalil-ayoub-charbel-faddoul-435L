@@ -1,0 +1,17 @@
+......                                                                   [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.1-final-0 _______________
+
+Name                 Stmts   Miss  Cover   Missing
+--------------------------------------------------
+common\runtime.py      148     21    86%   76, 92, 97-106, 114-115, 150, 152, 155, 162, 168, 173, 180
+part3\analytics.py      32      2    94%   9, 12
+part3\app.py            19      4    79%   22-25
+part3\circuit.py        49      2    96%   15, 50
+part3\reports.py        66     28    58%   19, 24-26, 30, 43-66, 74, 79, 83
+part3\support.py        25      5    80%   7-8, 16, 18, 20
+--------------------------------------------------
+TOTAL                  339     62    82%
+Coverage HTML written to dir D:\EECE435L-Sprint2-Tools\builds\reports\coverage\html
+Coverage JSON written to file D:\EECE435L-Sprint2-Tools\builds\reports\coverage\coverage.json
+6 passed, 4 deselected in 2.05s

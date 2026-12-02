@@ -1,0 +1,48 @@
+         669382 function calls (669137 primitive calls) in 3.134 seconds
+
+   Ordered by: cumulative time
+   List reduced from 645 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    3.134    3.134 profile_service.py:120(workload)
+        5    0.000    0.000    3.134    0.627 test.py:1163(get)
+        5    0.001    0.000    3.134    0.627 testing.py:204(open)
+        5    0.000    0.000    3.130    0.626 test.py:1062(open)
+        5    0.000    0.000    3.130    0.626 test.py:984(run_wsgi_app)
+        5    0.000    0.000    3.128    0.626 test.py:1230(run_wsgi_app)
+        5    0.000    0.000    3.127    0.625 app.py:1529(__call__)
+        5    0.000    0.000    3.127    0.625 app.py:1479(wsgi_app)
+        5    0.000    0.000    3.125    0.625 app.py:904(full_dispatch_request)
+        5    0.000    0.000    3.124    0.625 app.py:879(dispatch_request)
+        5    0.000    0.000    3.124    0.625 runtime.py:131(wrapped)
+        5    0.033    0.007    3.020    0.604 reports.py:61(report)
+        5    0.000    0.000    2.986    0.597 reports.py:24(generate)
+        5    0.000    0.000    2.877    0.575 reports.py:26(<dictcomp>)
+       25    0.006    0.000    2.877    0.115 reports.py:8(records)
+       30    0.001    0.000    2.837    0.095 runtime.py:109(call)
+       30    0.001    0.000    2.475    0.082 api.py:24(request)
+       30    0.001    0.000    2.467    0.082 sessions.py:557(request)
+       30    0.001    0.000    2.351    0.078 sessions.py:752(send)
+       30    0.001    0.000    2.097    0.070 adapters.py:634(send)
+       30    0.001    0.000    2.073    0.069 connectionpool.py:598(urlopen)
+       30    0.001    0.000    2.068    0.069 connectionpool.py:383(_make_request)
+     3408    0.009    0.000    1.954    0.001 socket.py:692(readinto)
+     3408    1.940    0.001    1.940    0.001 {method 'recv_into' of '_socket.socket' objects}
+       30    0.001    0.000    1.902    0.063 connection.py:607(getresponse)
+       30    0.000    0.000    1.893    0.063 client.py:1330(getresponse)
+       30    0.001    0.000    1.891    0.063 client.py:311(begin)
+       30    0.001    0.000    1.876    0.063 client.py:278(_read_status)
+      210    0.001    0.000    1.875    0.009 {method 'readline' of '_io.BufferedReader' objects}
+       30    0.004    0.000    0.358    0.012 models.py:1087(json)
+       30    0.000    0.000    0.334    0.011 __init__.py:299(loads)
+       30    0.001    0.000    0.334    0.011 decoder.py:332(decode)
+       30    0.333    0.011    0.333    0.011 decoder.py:343(raw_decode)
+       90    0.000    0.000    0.250    0.003 models.py:1030(content)
+      285    0.022    0.000    0.250    0.001 {method 'join' of 'bytes' objects}
+     2735    0.002    0.000    0.228    0.000 models.py:933(generate)
+     2735    0.006    0.000    0.225    0.000 response.py:1262(stream)
+     2705    0.020    0.000    0.217    0.000 response.py:1083(read)
+      255    0.038    0.000    0.182    0.001 {built-in method builtins.any}
+     2735    0.019    0.000    0.168    0.000 response.py:1031(_raw_read)
+
+

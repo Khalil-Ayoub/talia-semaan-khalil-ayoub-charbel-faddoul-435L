@@ -10,8 +10,13 @@ class PlaybookService:
     def detail(self, playbook_id):
         record = rt.fetch('playbooks', playbook_id)
         record['actions'] = rows('SELECT * FROM response_actions WHERE playbook_id=? ORDER BY step_number', (playbook_id,))
+        histories = rows('SELECT h.* FROM action_history h JOIN response_actions a ON a.id=h.action_id '
+                         'WHERE a.playbook_id=? ORDER BY h.id', (playbook_id,))
+        by_action = {}
+        for history in histories:
+            by_action.setdefault(history['action_id'], []).append(history)
         for action in record['actions']:
-            action['history'] = rows('SELECT * FROM action_history WHERE action_id=? ORDER BY id', (action['id'],))
+            action['history'] = by_action.get(action['id'], [])
         return record
 
     def history(self, action_id):
@@ -22,6 +27,22 @@ class PlaybookService:
 
 def register(app, prefix):
     service, base = PlaybookService(), prefix + '/playbooks'
+
+    @app.get(base + '/recommendations/<int:incident_id>')
+    @rt.protected(rt.ADMIN, rt.ANALYST, rt.AUDITOR)
+    def playbooks_recommendations(incident_id):
+        rt.positive_id(incident_id, 'incident_id')
+        # The incidents API rechecks analyst assignment; never bypass its scope.
+        incident = rt.call('incidents', 'GET', f'/incidents/{incident_id}')
+        candidates = rows('SELECT id,name,incident_category,severity FROM playbooks WHERE lower(incident_category)=lower(?) ORDER BY id',
+                          (incident['category'],))
+        for candidate in candidates:
+            exact = candidate['severity'] == incident['severity']
+            candidate['score'] = 2 if exact else 1
+            candidate['reason'] = 'Matching incident category' + (' and severity' if exact else '; different severity, review before use')
+        candidates.sort(key=lambda row: (-row['score'], row['id']))
+        return rt.ok({'incident_id': incident_id, 'recommendations': candidates,
+                      'rule': 'Category match required; exact severity ranked first. Human review required.'})
 
     @app.post(base)
     @rt.protected(rt.ADMIN)

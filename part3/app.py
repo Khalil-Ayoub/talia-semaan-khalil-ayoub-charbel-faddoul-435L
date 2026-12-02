@@ -9,6 +9,7 @@ from part3.reports import register as reports
 def create_app(service):
     register = {'incidents': incidents, 'reports': reports, 'playbooks': playbooks}[service]
     app = rt.make_app(service)
+    app.json.sort_keys = False
     # Flask's automatic static endpoint would have an unprefixed route.
     from werkzeug.routing import Map
     app.url_map = Map()

@@ -1,0 +1,26 @@
+[
+  {
+    "service": "incidents",
+    "before_seconds": 0.3634072999993805,
+    "after_seconds": 0.29028810000090743,
+    "reduction_percent": 20.12,
+    "before_peak_mib": 58.34765625,
+    "after_peak_mib": 59.67578125
+  },
+  {
+    "service": "reports",
+    "before_seconds": 2.8083985000012035,
+    "after_seconds": 2.1025397999983397,
+    "reduction_percent": 25.13,
+    "before_peak_mib": 70.19140625,
+    "after_peak_mib": 70.76953125
+  },
+  {
+    "service": "playbooks",
+    "before_seconds": 8.948248999997304,
+    "after_seconds": 0.3530353999994986,
+    "reduction_percent": 96.05,
+    "before_peak_mib": 61.96484375,
+    "after_peak_mib": 60.046875
+  }
+]
