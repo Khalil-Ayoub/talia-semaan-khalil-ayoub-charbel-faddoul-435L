@@ -22,6 +22,7 @@ def active_user(user_id, analyst=False):
 
 
 def requested(action, description):
+    # Record validated intent before writing; this does not claim the write succeeded.
     rt.audit(action + ' requested', description + '; validated request, not a completion record')
 
 

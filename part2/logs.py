@@ -54,6 +54,7 @@ class LogService:
             return dict(row)
 
     def search(self, filters: dict[str, str]) -> list[dict]:
+        # Only allowlisted column names enter SQL; filter values stay parameters.
         unknown = set(filters) - FILTERS
         if unknown:
             raise ApiProblem(400, f"Unknown search filter: {sorted(unknown)[0]}")
@@ -113,6 +114,7 @@ def register_log_routes(blueprint: Blueprint) -> None:
 
     @blueprint.post("/internal/logs")
     def internal_create():
+        # Audit producers use a service key, avoiding recursive user-token checks.
         if not internal_request_allowed():
             return {"status": "error", "message": "Invalid service key"}, 403
         body = parse_json({"user_id", "action", "description", "severity", "related_service"},

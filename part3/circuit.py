@@ -22,6 +22,7 @@ class CircuitBreaker:
             return {key: dict(value) for key,value in self.entries.items()}
 
     def run(self, dependency, operation):
+        # Track failures separately so one failed dependency does not block others.
         with self.lock:
             entry = self.entries.setdefault(dependency, {'state': 'closed', 'failures': 0, 'opened_at': None})
             if entry['state'] == 'open':
@@ -29,12 +30,14 @@ class CircuitBreaker:
                 if remaining > 0:
                     raise APIError(f'{dependency} circuit is open; report unavailable', 503,
                                    {'Retry-After': str(max(1, math.ceil(remaining)))})
+                # Holding the lock admits exactly one recovery probe after cooldown.
                 entry['state'] = 'half-open'
                 logging.getLogger(__name__).warning('%s circuit entered half-open', dependency)
             elif entry['state'] == 'half-open':
                 raise APIError(f'{dependency} recovery probe is in progress', 503)
             probing = entry['state'] == 'half-open'
         try:
+            # Release the state lock during HTTP I/O so other calls can fail fast.
             result = operation()
         except Exception as error:
             with self.lock:

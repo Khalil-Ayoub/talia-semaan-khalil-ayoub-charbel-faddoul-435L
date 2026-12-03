@@ -30,6 +30,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        # Stop all child services together on Ctrl+C or an unexpected service exit.
         for process in processes:
             if process.poll() is None:
                 process.terminate()

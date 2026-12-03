@@ -39,6 +39,7 @@ SEARCH = {
 
 
 def validate(service, data, old=None):
+    # Shared checks run first; each resource then enforces its own business rules.
     for key in data:
         if key not in ('owner_id','asset_id','cvss_score','resolution_date'):
             text(data, key)
@@ -87,6 +88,7 @@ def validate(service, data, old=None):
             call('assets', 'GET', f"/assets/{data['asset_id']}")
         choice(data, 'status', VULN_STATUS)
         if old and 'status' in data and data['status'] != old['status']:
+            # Existing vulnerabilities advance one state; clients cannot skip ahead.
             current = VULN_STATUS.index(old['status'])
             if current == len(VULN_STATUS)-1 or data['status'] != VULN_STATUS[current+1]:
                 raise APIError('Invalid vulnerability status transition')
@@ -114,6 +116,7 @@ class ResourceService:
         register_favorites(self)
 
     def register(self):
+        # The closure binds these CRUD routes to this instance's resource table.
         service, app = self.service, self.app
         base = prefix('part1') + '/' + service
         read_roles = (ADMIN, ANALYST, AUDITOR)
@@ -123,6 +126,7 @@ class ResourceService:
         @app.post(base)
         @protected(ADMIN)
         def create():
+            # Authentication has already run; invalid create attempts also use quota.
             self.limiter.check(g.user['id'])
             data = body(REQUIRED[service], FIELDS[service])
             validate(service, data)
@@ -133,6 +137,7 @@ class ResourceService:
             else:
                 data.setdefault('status', 'Open')
                 data['creation_date'] = now()
+            # Require audit delivery before storing the business record.
             audit(f'{service}:create requested', 'Validated create request')
             columns = ','.join(data)
             marks = ','.join('?' for _ in data)
@@ -235,6 +240,7 @@ class ResourceService:
             raise APIError('Analyst can only view assets related to assigned incidents', 403)
 
     def history(self, record_id, action):
+        # The snapshot and asset change share the caller's database transaction.
         db().execute('INSERT INTO asset_history (asset_id,user_id,action,snapshot,timestamp) VALUES (?,?,?,?,?)',
             (record_id, g.user['id'], action, json.dumps(fetch('assets', record_id)), now()))
 

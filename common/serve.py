@@ -11,6 +11,7 @@ def main():
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, help='Optional isolated test/profiling port')
     args = parser.parse_args()
+    # Select the existing student's factory; each process runs only one service.
     module = importlib.import_module(SERVICE_PARTS[args.service] + '.app')
     app = module.create_app(args.service)
     app.run(host=args.host, port=args.port or CONFIG['ports'][args.service], debug=False)

@@ -22,6 +22,7 @@ class WriteLimiter:
         self.lock = Lock()
 
     def check(self, user_id):
+        # Serialize expiry checks and admission so concurrent requests share a quota.
         with self.lock:
             current = self.clock()
             # Remove expired users as well as expired requests: memory stays bounded
@@ -63,6 +64,7 @@ def register_favorites(resource):
         query = f'SELECT r.*, f.saved_at FROM {table} f JOIN {service} r ON r.id=f.resource_id WHERE f.user_id=?'
         parameters = [g.user['id']]
         if service == 'assets':
+            # Recheck assignment so a saved link cannot retain revoked asset access.
             query += ' AND EXISTS (SELECT 1 FROM incidents i WHERE i.asset_id=r.id AND i.assigned_analyst_id=?)'
             parameters.append(g.user['id'])
         return ok([dict(row) for row in db().execute(query + ' ORDER BY r.id', parameters)])
@@ -70,6 +72,7 @@ def register_favorites(resource):
     @app.delete(base + '/<int:record_id>/favorite')
     @protected(ANALYST)
     def remove_favorite(record_id):
+        # Remove only the caller's link, even if asset access has since changed.
         cursor = db().execute(f'DELETE FROM {table} WHERE user_id=? AND resource_id=?',
                               (g.user['id'], record_id))
         if not cursor.rowcount:

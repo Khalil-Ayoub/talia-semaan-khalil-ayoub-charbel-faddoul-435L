@@ -75,6 +75,7 @@ def main():
     database=out/'fixture.sqlite'
     if database.exists():parser.error('Choose a new output directory; existing measurements are preserved')
     password=secrets.token_urlsafe(24)
+    # Seed a disposable fixture; profiling never uses the demonstration database.
     seed_database(database,args.records,password)
     environment=os.environ.copy()
     environment['PROJECT_DB']=str(database)
@@ -129,6 +130,7 @@ def main():
         trials=[]
         for _ in range(args.trials):
             start=time.perf_counter();response_bytes=workload();trials.append(time.perf_counter()-start)
+        # Run instrumented passes separately so profiler overhead is not timed.
         cpu=cProfile.Profile();cpu.runcall(workload);cpu.dump_stats(str(out/'cpu.prof'))
         text=io.StringIO();pstats.Stats(cpu,stream=text).strip_dirs().sort_stats('cumulative').print_stats(40)
         (out/'cpu.txt').write_text(text.getvalue(),encoding='utf-8')
@@ -146,6 +148,7 @@ def main():
         lines.runcall(workload);lines.dump_stats(str(out/'lines.lprof'))
         text=io.StringIO();lines.print_stats(stream=text)
         (out/'lines.txt').write_text(text.getvalue(),encoding='utf-8')
+        # Sample foreground service/harness RSS, excluding dependency processes.
         memory,returned=memory_usage((workload,(),{}),interval=.01,retval=True,max_iterations=1)
         (out/'memory.json').write_text(json.dumps({'unit':'MiB','samples':memory,
             'minimum':min(memory),'peak':max(memory),'increase':max(memory)-min(memory)},indent=2))

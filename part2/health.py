@@ -7,6 +7,7 @@ from part2.core import ApiProblem, database, internal_request_allowed, service_u
 def register_health_routes(blueprint, service):
     @blueprint.get('/health')
     def health():
+        # Liveness reports this process only; readiness checks dependencies below.
         return {'status': 'success', 'data': {'service': service, 'alive': True}}
 
     @blueprint.get('/ready')

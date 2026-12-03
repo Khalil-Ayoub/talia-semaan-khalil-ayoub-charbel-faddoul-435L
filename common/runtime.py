@@ -52,6 +52,7 @@ class APIError(Exception):
 
 
 def db():
+    # Reuse one connection per request; teardown closes it even on errors.
     if 'db' not in g:
         path = Path(os.environ.get('PROJECT_DB', ROOT / 'data' / 'project.db'))
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +80,7 @@ def make_app(service):
         return jsonify(status='error', message=error.description), error.code
     @app.errorhandler(Exception)
     def unexpected(error):
+        # Keep the traceback in server logs and return only a safe client message.
         app.logger.exception('Unexpected service error')
         return jsonify(status='error', message='Internal server error'), 500
     with app.app_context():
@@ -107,6 +109,7 @@ def internal_only(func):
 
 
 def call(service, method, path, payload=None, internal=False):
+    # Public calls retain the caller's scope; internal calls use the service key.
     headers = service_headers() if internal else {'Authorization': request.headers.get('Authorization', '')}
     try:
         response = requests.request(method, url(service, path), json=payload, headers=headers, timeout=5)
@@ -135,6 +138,7 @@ def protected(*roles):
                 g.user = {}
                 audit('Unauthorized access', 'Missing authentication token', 'Warning')
                 raise APIError('Authentication required', 401)
+            # Resolve current account state on every request, then check the role.
             g.user = call('users', 'POST', '/internal/verify', {'token': token[7:]}, internal=True)
             if g.user.get('role') not in roles:
                 audit('Unauthorized access', 'Role does not permit this operation', 'Warning')

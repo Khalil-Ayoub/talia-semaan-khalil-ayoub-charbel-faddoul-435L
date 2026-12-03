@@ -62,6 +62,7 @@ class NotificationService:
             return dict(row)
 
     def mark_read(self, notification_id: int, actor_id: int | None = None) -> dict:
+        # Repeated reads keep the first read timestamp instead of overwriting it.
         require_id(notification_id)
         current = self.get(notification_id)
         if current["status"] != "Read":
@@ -134,6 +135,7 @@ def _actor() -> dict:
 
 
 def _can_view(user: dict, recipient_id: int) -> bool:
+    # Administrators/auditors can inspect any recipient; other roles see their own.
     return user["role"] in READ_ANY or (
         user["role"] in RECIPIENT_ROLES and user["id"] == recipient_id
     )
@@ -144,6 +146,7 @@ def register_notification_routes(blueprint: Blueprint) -> None:
 
     @blueprint.get('/v2/notifications/user/<int:user_id>')
     def list_notifications_v2(user_id: int):
+        # Add pagination in v2 while leaving the original list response unchanged.
         from part2.core import check_role
         actor = _actor()
         if not _can_view(actor, user_id):
@@ -159,6 +162,7 @@ def register_notification_routes(blueprint: Blueprint) -> None:
             raise ApiProblem(400, 'page must be 1..1000000 and page_size 1..100') from None
         with database() as connection:
             total = connection.execute('SELECT count(*) FROM notifications WHERE user_id=?', (user_id,)).fetchone()[0]
+            # ID breaks timestamp ties so pages have a deterministic order.
             rows = connection.execute('SELECT * FROM notifications WHERE user_id=? ORDER BY creation_date DESC,id DESC LIMIT ? OFFSET ?',
                 (user_id, page_size, (page-1)*page_size))
             items = [dict(row, is_read=row['status'] == 'Read') for row in rows]

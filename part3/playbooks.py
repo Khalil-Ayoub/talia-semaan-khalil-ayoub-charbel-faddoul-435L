@@ -10,6 +10,7 @@ class PlaybookService:
     def detail(self, playbook_id):
         record = rt.fetch('playbooks', playbook_id)
         record['actions'] = rows('SELECT * FROM response_actions WHERE playbook_id=? ORDER BY step_number', (playbook_id,))
+        # Fetch all histories once, then group them instead of querying per action.
         histories = rows('SELECT h.* FROM action_history h JOIN response_actions a ON a.id=h.action_id '
                          'WHERE a.playbook_id=? ORDER BY h.id', (playbook_id,))
         by_action = {}
@@ -40,6 +41,7 @@ def register(app, prefix):
             exact = candidate['severity'] == incident['severity']
             candidate['score'] = 2 if exact else 1
             candidate['reason'] = 'Matching incident category' + (' and severity' if exact else '; different severity, review before use')
+        # Rank exact severity first and break ties by ID for repeatable suggestions.
         candidates.sort(key=lambda row: (-row['score'], row['id']))
         return rt.ok({'incident_id': incident_id, 'recommendations': candidates,
                       'rule': 'Category match required; exact severity ranked first. Human review required.'})
@@ -100,6 +102,7 @@ def register(app, prefix):
         with rt.db():
             rt.db().execute('BEGIN IMMEDIATE')
             old = rt.fetch('response_actions', action_id)
+            # Reject a stale update after acquiring the SQLite write lock.
             if old != initial:
                 raise rt.APIError('Action changed concurrently; reload and retry', 409)
             if old['status'] == 'Completed':
@@ -111,6 +114,7 @@ def register(app, prefix):
             if status != old['status'] and status != STATES[STATES.index(old['status']) + 1]:
                 raise rt.APIError('Actions must advance Pending -> In Progress -> Completed')
             if status != 'Pending':
+                # A step cannot execute until every earlier step is completed.
                 if assigned is None:
                     raise rt.APIError('Assign an Active user before execution')
                 if rt.db().execute('SELECT 1 FROM response_actions WHERE playbook_id=? AND step_number<? AND status<>?',

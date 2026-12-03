@@ -10,6 +10,7 @@ def timestamp(value):
     parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if parsed.tzinfo is None:
         raise ValueError('Timestamp must include timezone')
+    # Normalize offsets before grouping calendar days or subtracting timestamps.
     return parsed.astimezone(timezone.utc)
 
 
@@ -35,6 +36,7 @@ def incident_analytics(records):
                 unresolved += 1
     except (KeyError, TypeError, ValueError) as error:
         raise APIError('Dependency returned invalid analytics data', 503) from error
+    # Include the sample count; no resolved samples means an unknown mean (null).
     return {'incidents_by_utc_day': dict(sorted(days.items())),
             'incidents_by_category': dict(sorted(categories.items())),
             'distinct_affected_assets': len(assets), 'unassigned_incidents': unassigned,

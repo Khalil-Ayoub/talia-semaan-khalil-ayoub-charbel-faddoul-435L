@@ -22,6 +22,7 @@ PROFILE_FIELDS = {"full_name", "email", "department"}
 
 
 def safe_user(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
+    # Explicit public fields keep password hashes out of API responses.
     keys = ("id", "full_name", "username", "email", "department", "role", "account_status", "created_date", "last_login_date")
     return {key: row[key] for key in keys}
 
@@ -38,6 +39,7 @@ class UserService:
             raise ApiProblem(400, "email must be a valid email address")
         if not isinstance(password, str) or len(password) < 12:
             raise ApiProblem(400, "password must contain at least 12 characters")
+        # Anonymous registration can create employees, never privileged accounts.
         if role != PUBLIC_ROLE and (actor is None or actor.get("role") != "Security Administrator"):
             audit(actor["id"] if actor else None, "authorization_rejected",
                   "Public registration attempted to create a privileged account", "Warning")
@@ -122,6 +124,7 @@ class UserService:
                 (values["email"], user_id),
             ).fetchone():
                 raise ApiProblem(409, "Email is already registered")
+        # Finish the remote audit call before opening the write transaction.
         audit(actor["id"], "user_update_requested", f"Profile update requested for user {user_id}")
         assignments = ", ".join(f"{field} = ?" for field in values)
         try:
@@ -138,6 +141,7 @@ class UserService:
                 raise ApiProblem(404, "User not found")
         audit(actor["id"], "user_deletion_requested", f"Logical deletion requested for user {user_id}", "Warning")
         with database() as connection:
+            # Logical deletion preserves references in incident and audit history.
             connection.execute("UPDATE users SET deleted_at = ? WHERE id = ?", (utc_now(), user_id))
 
     def list_users(self) -> list[dict[str, Any]]:

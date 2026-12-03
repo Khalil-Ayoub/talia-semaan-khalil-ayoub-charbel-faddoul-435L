@@ -31,6 +31,7 @@ def compile_service(part):
 
 
 def test_service(part, service, target):
+    # Select this service's cases while reusing its error and enhancement suites.
     extra = ROOT / 'tests' / part / 'test_enhancements.py'
     subprocess.run([sys.executable, '-m', 'pytest',
                     str(ROOT / 'tests' / part / ('test_' + service + '.py')),
@@ -41,6 +42,7 @@ def test_service(part, service, target):
 
 
 def package_service(part, service, owner, target):
+    # Package the existing part and shared runtime, excluding generated build files.
     archive = target / (service + '-sprint2.tar.gz')
     metadata = json.dumps({'service': service, 'owner': owner, 'part': part,
                            'run': 'python -m common.serve ' + service}, indent=2).encode()

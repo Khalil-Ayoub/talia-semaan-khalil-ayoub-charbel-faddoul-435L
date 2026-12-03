@@ -12,12 +12,14 @@ def main():
     lines = target.read_text(encoding='utf-8').splitlines()
     values = dict(line.split('=',1) for line in lines if '=' in line and not line.startswith('#'))
     if args.retire_previous:
+        # Removing the grace key makes tokens signed only by that key invalid.
         values['PREVIOUS_TOKEN_SIGNING_KEY'] = ''
     else:
         current = values.get('TOKEN_SIGNING_KEY', values.get('SERVICE_SECRET', ''))
         if len(current) < 32:
             raise SystemExit('Initialize a valid current key first')
         values['PREVIOUS_TOKEN_SIGNING_KEY'] = current
+        # Retain the old key for verification while new tokens use the new key.
         values['TOKEN_SIGNING_KEY'] = secrets.token_hex(32)
     # No key material is logged; replace atomically on the same volume.
     temporary = target.with_name('.env.rotate-temp')

@@ -55,6 +55,7 @@ def create_app(service: str) -> Flask:
     app = _shared_app(service)
     app.json.sort_keys = False
     blueprint = Blueprint(f"part2_{service}", __name__)
+    # Register only the selected service, then add its common operational routes.
     REGISTRARS[service](blueprint)
     from part2.health import register_health_routes
     register_health_routes(blueprint, service)

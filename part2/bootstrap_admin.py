@@ -35,6 +35,7 @@ def main() -> None:
             (args.username, email),
         ).fetchone()
     if exists:
+        # Bootstrap is only for the first administrator, not later account creation.
         parser.error("an active administrator already exists")
     if duplicate:
         parser.error("username or email is already registered")

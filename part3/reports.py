@@ -13,6 +13,7 @@ class ReportService:
         self.breaker = CircuitBreaker()
 
     def records(self, service):
+        # Fetch live authorized data through the dependency's own circuit.
         def operation():
             records = rt.call(service, 'GET', '/' + service)
             if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
@@ -28,6 +29,7 @@ class ReportService:
     def recent(self, records, key):
         if any(not isinstance(row.get(key), str) for row in records):
             raise rt.APIError(f'Dependency response lacks timestamp {key}', 503)
+        # Select the newest ten without sorting the entire activity list.
         return heapq.nlargest(10, records, key=lambda row: row[key])
 
     def generate(self, kind):
@@ -74,6 +76,7 @@ def register(app, prefix):
         return rt.ok(service.breaker.snapshot())
 
     for kind in ('summary', 'incidents', 'assets', 'threats', 'vulnerabilities', 'activity', 'analytics'):
+        # Bind the loop value now so each Flask route keeps its own report kind.
         def report(kind=kind):
             if request.args:
                 raise rt.APIError('Report endpoints do not accept query parameters', 400)

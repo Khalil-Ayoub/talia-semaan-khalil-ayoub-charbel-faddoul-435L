@@ -8,6 +8,7 @@ STATES = ('Open', 'Under Investigation', 'Mitigated', 'Resolved', 'Closed')
 
 class IncidentService:
     def scoped(self, incident):
+        # Route roles permit the operation; these checks restrict the actual record.
         role, uid = g.user['role'], g.user['id']
         if role == rt.ANALYST and incident['assigned_analyst_id'] != uid:
             deny('Analysts may access only assigned incidents')
@@ -74,6 +75,7 @@ def register(app, prefix):
         with rt.db():
             rt.db().execute('UPDATE incidents SET assigned_analyst_id=? WHERE id=?', (data['assigned_analyst_id'], incident_id))
         record = service.detail(incident_id)
+        # Assignment is already committed; alert failure must not undo that success.
         try:
             rt.call('notifications', 'POST', '/internal/notifications', {
                 'user_id': data['assigned_analyst_id'], 'title': 'Incident assignment',
@@ -96,6 +98,7 @@ def register(app, prefix):
             changed = rt.db().execute('UPDATE incidents SET status=?, resolution_date=? WHERE id=? AND status=? AND assigned_analyst_id IS ?',
                 (data['status'], rt.now() if data['status'] == 'Resolved' else old['resolution_date'], incident_id, old['status'], old['assigned_analyst_id']))
             if changed.rowcount != 1:
+                # The WHERE clause detects a concurrent status or assignment change.
                 raise rt.APIError('Incident changed concurrently; reload and retry', 409)
         return rt.ok(service.detail(incident_id))
 

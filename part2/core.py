@@ -98,6 +98,7 @@ def query_dicts(connection, query, parameters=()):
 @contextmanager
 def database():
     connection = get_db()
+    # Service methods commit on success and roll back before propagating failures.
     try:
         yield connection
         connection.commit()
@@ -144,6 +145,7 @@ def token_signing_keys() -> tuple[str, ...]:
 
 
 def issue_token(user_id: int) -> str:
+    # Sign with the current key; the previous key is accepted only for verification.
     secret = token_signing_keys()[0].encode("utf-8")
     claims = {"sub": user_id, "exp": int((datetime.now(timezone.utc) + timedelta(hours=8)).timestamp())}
     payload = _encode(json.dumps(claims, separators=(",", ":")).encode("utf-8"))
@@ -160,9 +162,11 @@ def token_user(connection: sqlite3.Connection, token: str) -> dict[str, Any]:
             accepted = hmac.compare_digest(signature, expected) or accepted
         if not accepted:
             raise ValueError
+        # Trust claims only after signature verification with an accepted key.
         claims = json.loads(_decode(payload))
         if not isinstance(claims.get("sub"), int) or claims["exp"] <= int(datetime.now(timezone.utc).timestamp()):
             raise ValueError
+        # Read live status and role so suspension or role changes affect old tokens.
         row = connection.execute(
             "SELECT id, full_name, username, email, department, role, account_status, deleted_at "
             "FROM users WHERE id = ?",
@@ -259,6 +263,7 @@ def require_role(user: dict[str, Any], allowed: tuple[str, ...]) -> None:
 
 
 def principal(connection: sqlite3.Connection, remote: bool = False) -> dict[str, Any]:
+    # Identity checks locally; other Part 2 services ask the identity HTTP API.
     try:
         token = bearer_token()
         return verify_remote_token(token) if remote else token_user(connection, token)

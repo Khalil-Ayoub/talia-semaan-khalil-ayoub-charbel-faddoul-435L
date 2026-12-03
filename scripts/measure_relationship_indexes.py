@@ -34,6 +34,7 @@ def main():
         record = {'operation': label, 'query': query, 'parameter': 42}
         expected = None
         for phase in ('before', 'after'):
+            # Compare the identical query and rows with only the index changed.
             if phase == 'after':
                 connection.execute(index)
             rows = connection.execute(query, (42,)).fetchall()
