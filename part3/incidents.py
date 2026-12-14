@@ -7,6 +7,7 @@ STATES = ('Open', 'Under Investigation', 'Mitigated', 'Resolved', 'Closed')
 
 
 class IncidentService:
+    # Return the incident only if the caller may see it (analyst must be assigned, employee must be the reporter); otherwise audit and return 403.
     def scoped(self, incident):
         role, uid = g.user['role'], g.user['id']
         if role == rt.ANALYST and incident['assigned_analyst_id'] != uid:
@@ -15,15 +16,18 @@ class IncidentService:
             deny('Employees may access only their own reported incidents')
         return incident
 
+    # Fetch an incident after the access check and attach its investigation notes in order.
     def detail(self, incident_id):
         incident = self.scoped(rt.fetch('incidents', incident_id))
         incident['notes'] = rows('SELECT * FROM investigation_notes WHERE incident_id=? ORDER BY id', (incident_id,))
         return incident
 
 
+# Register all incident routes on the app under the given owner prefix.
 def register(app, prefix):
     service, base = IncidentService(), prefix + '/incidents'
 
+    # POST /incidents: Admin/Employee reports a new Open incident after validating the fields, the asset (via the assets service) and the reporter.
     @app.post(base)
     @rt.protected(rt.ADMIN, rt.EMPLOYEE)
     def incidents_create():
@@ -44,26 +48,31 @@ def register(app, prefix):
             incident_id = insert('incidents', data)
         return rt.ok(service.detail(incident_id), 201)
 
+    # GET /incidents: Admin/Auditor list every incident.
     @app.get(base)
     @rt.protected(rt.ADMIN, rt.AUDITOR)
     def incidents_list():
         return rt.ok(rows('SELECT * FROM incidents ORDER BY id'))
 
+    # GET /incidents/assigned: an analyst lists only the incidents assigned to them.
     @app.get(base + '/assigned')
     @rt.protected(rt.ANALYST)
     def incidents_assigned():
         return rt.ok(rows('SELECT * FROM incidents WHERE assigned_analyst_id=? ORDER BY id', (g.user['id'],)))
 
+    # GET /incidents/mine: an employee lists only the incidents they reported.
     @app.get(base + '/mine')
     @rt.protected(rt.EMPLOYEE)
     def incidents_mine():
         return rt.ok(rows('SELECT * FROM incidents WHERE reporter_id=? ORDER BY id', (g.user['id'],)))
 
+    # GET /incidents/<id>: return one incident with its notes if the caller's role is allowed to see it.
     @app.get(base + '/<int:incident_id>')
     @rt.protected(rt.ADMIN, rt.ANALYST, rt.EMPLOYEE, rt.AUDITOR)
     def incidents_detail(incident_id):
         return rt.ok(service.detail(incident_id))
 
+    # PUT /incidents/<id>/assign: Admin assigns an Active analyst, then notifies them (a failed alert only adds a warning to the response).
     @app.put(base + '/<int:incident_id>/assign')
     @rt.protected(rt.ADMIN)
     def incidents_assign(incident_id):
@@ -83,6 +92,7 @@ def register(app, prefix):
             record['notification_warning'] = error.message + '; assignment saved, alert delivery needs retry'
         return rt.ok(record)
 
+    # PUT /incidents/<id>/status: Admin/assigned analyst moves the incident exactly one lifecycle step forward, with a concurrency check.
     @app.put(base + '/<int:incident_id>/status')
     @rt.protected(rt.ADMIN, rt.ANALYST)
     def incidents_status(incident_id):
@@ -99,6 +109,7 @@ def register(app, prefix):
                 raise rt.APIError('Incident changed concurrently; reload and retry', 409)
         return rt.ok(service.detail(incident_id))
 
+    # POST /incidents/<id>/notes: Admin/assigned analyst adds an investigation note, re-checking the assignment under the write lock.
     @app.post(base + '/<int:incident_id>/notes')
     @rt.protected(rt.ADMIN, rt.ANALYST)
     def incidents_notes(incident_id):
