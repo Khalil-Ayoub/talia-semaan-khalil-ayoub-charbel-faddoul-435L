@@ -6,6 +6,7 @@ from part3.playbooks import register as playbooks
 from part3.reports import register as reports
 
 
+# Build the Flask app for one Part 3 service (incidents, reports or playbooks) and register its routes.
 def create_app(service):
     register = {'incidents': incidents, 'reports': reports, 'playbooks': playbooks}[service]
     app = rt.make_app(service)
