@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from common.runtime import APIError
 
 
+# Parse an ISO-8601 timestamp that includes a timezone and convert it to UTC.
 def timestamp(value):
     if not isinstance(value, str):
         raise ValueError('Timestamp must be text')
@@ -14,6 +15,7 @@ def timestamp(value):
     return parsed.astimezone(timezone.utc)
 
 
+# Calculate incidents per UTC day and category, distinct assets, unassigned count and mean resolution hours.
 def incident_analytics(records):
     days, categories = Counter(), Counter()
     response_hours = []
