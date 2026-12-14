@@ -34,6 +34,7 @@ ENDPOINTS = [
     ('DELETE', '/playbooks/{{playbook_id}}', 'playbooks', 'Admin', None, 200, 'Delete parent and cascade actions/history; use a disposable demo playbook.')]
 
 
+# Build one Postman request (auth, JSON body and test script) from an endpoint spec.
 def item(spec, name=None, token=None, data=None, code=None, save=None, path=None):
     method, endpoint, service, roles, default_body, expected, explanation = spec
     endpoint = path or endpoint
@@ -62,6 +63,7 @@ def item(spec, name=None, token=None, data=None, code=None, save=None, path=None
         'event': [{'listen': 'test', 'script': {'type': 'text/javascript', 'exec': script}}]}
 
 
+# Generate part3.collection.json, part3.environment.json and docs/part3/API_REFERENCE.md; no requests are executed.
 def main():
     by_path = {(s[0], s[1]): s for s in ENDPOINTS}
     get = lambda method, path: by_path[method, path]
