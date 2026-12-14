@@ -8,6 +8,7 @@ from common.runtime import APIError
 
 
 class CircuitBreaker:
+    # Read the failure threshold and cooldown from the environment and create empty per-dependency state.
     def __init__(self):
         self.threshold = int(os.environ.get('REPORT_BREAKER_FAILURES', '2'))
         self.cooldown = float(os.environ.get('REPORT_BREAKER_COOLDOWN_SECONDS', '10'))
@@ -17,10 +18,12 @@ class CircuitBreaker:
         self.lock = Lock()
         self.entries = {}
 
+    # Return a thread-safe copy of every dependency's circuit state for the status endpoint.
     def snapshot(self):
         with self.lock:
             return {key: dict(value) for key,value in self.entries.items()}
 
+    # Run a dependency call through its circuit: fail fast when open, allow one probe after cooldown, count outages.
     def run(self, dependency, operation):
         # Track failures separately so one failed dependency does not block others.
         with self.lock:
