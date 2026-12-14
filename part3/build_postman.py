@@ -34,6 +34,7 @@ ENDPOINTS = [
     ('DELETE', '/playbooks/{{playbook_id}}', 'playbooks', 'Admin', None, 200, 'Delete parent and cascade actions/history; use a disposable demo playbook.')]
 
 
+# Build one Postman request (URL, bearer token, body and test script) from an endpoint specification.
 def item(spec, name=None, token=None, data=None, code=None, save=None, path=None):
     method, endpoint, service, roles, default_body, expected, explanation = spec
     endpoint = path or endpoint
@@ -62,6 +63,7 @@ def item(spec, name=None, token=None, data=None, code=None, save=None, path=None
         'event': [{'listen': 'test', 'script': {'type': 'text/javascript', 'exec': script}}]}
 
 
+# Generate the Postman collection, environment and API reference for Charbel's three services.
 def main():
     by_path = {(s[0], s[1]): s for s in ENDPOINTS}
     get = lambda method, path: by_path[method, path]
