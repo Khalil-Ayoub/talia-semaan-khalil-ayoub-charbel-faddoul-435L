@@ -5,22 +5,26 @@ from common import runtime as rt
 
 
 class ReportService:
+    # Fetch another service's list over HTTP with the caller's token and reject malformed responses with a 503.
     def records(self, service):
         records = rt.call(service, 'GET', '/' + service)
         if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
             raise rt.APIError(f'{service} returned an unsupported list contract; report cannot be calculated', 503)
         return records
 
+    # Count the records by the value of a key and return the counts sorted by that value.
     def grouped(self, records, key):
         if any(key not in row for row in records):
             raise rt.APIError(f'Dependency response lacks {key}', 503)
         return dict(sorted(Counter(row[key] for row in records).items()))
 
+    # Return the ten newest records, ordered by the given timestamp field.
     def recent(self, records, key):
         if any(not isinstance(row.get(key), str) for row in records):
             raise rt.APIError(f'Dependency response lacks timestamp {key}', 503)
         return sorted(records, key=lambda row: row[key], reverse=True)[:10]
 
+    # Build the requested report (summary, incidents, assets, threats, vulnerabilities or activity) from data fetched from other services.
     def generate(self, kind):
         if kind == 'summary':
             data = {service: self.records(service) for service in ('users', 'assets', 'incidents', 'threats', 'logs')}
@@ -55,9 +59,11 @@ class ReportService:
         return result
 
 
+# Register one GET route per report kind, restricted to Admin and Auditor.
 def register(app, prefix):
     service = ReportService()
     for kind in ('summary', 'incidents', 'assets', 'threats', 'vulnerabilities', 'activity'):
+        # Handler for one report kind: generate it and turn malformed dependency data into a 503 error.
         def report(kind=kind):
             try:
                 return rt.ok(service.generate(kind))
