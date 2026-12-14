@@ -9,9 +9,11 @@ from part3.analytics import incident_analytics
 
 
 class ReportService:
+    # Create the circuit breaker shared by all report dependency calls.
     def __init__(self):
         self.breaker = CircuitBreaker()
 
+    # Fetch a service's records over its HTTP API through the circuit breaker and validate the list shape.
     def records(self, service):
         # Fetch live authorized data through the dependency's own circuit.
         def operation():
@@ -21,17 +23,20 @@ class ReportService:
             return records
         return self.breaker.run(service, operation)
 
+    # Count records by one field and return the counts sorted by key.
     def grouped(self, records, key):
         if any(key not in row for row in records):
             raise rt.APIError(f'Dependency response lacks {key}', 503)
         return dict(sorted(Counter(row[key] for row in records).items()))
 
+    # Return the ten records with the latest value in the given timestamp field.
     def recent(self, records, key):
         if any(not isinstance(row.get(key), str) for row in records):
             raise rt.APIError(f'Dependency response lacks timestamp {key}', 503)
         # Select the newest ten without sorting the entire activity list.
         return heapq.nlargest(10, records, key=lambda row: row[key])
 
+    # Build the data for one report kind (summary, incidents, assets, threats, vulnerabilities, activity or analytics).
     def generate(self, kind):
         if kind == 'analytics':
             return incident_analytics(self.records('incidents'))
@@ -68,8 +73,10 @@ class ReportService:
         return result
 
 
+# Register the circuit-status route and one GET route per report kind.
 def register(app, prefix):
     service = ReportService()
+    # GET: show each dependency's circuit state (Administrator and Auditor).
     @app.get(prefix + '/reports/circuit-status')
     @rt.protected(rt.ADMIN, rt.AUDITOR)
     def circuit_status():
