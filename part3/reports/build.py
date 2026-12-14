@@ -13,6 +13,7 @@ authors = [Author("Charbel Faddoul")]
 description = "Sprint II build for the existing reports service"
 default_task = "package"
 
+# Configure the PyBuilder target directory and the Flask/requests dependencies for the reports service.
 @init
 def initialize(project):
     project.set_property("dir_target", target_for("reports", Path(__file__).parent).as_posix())
@@ -20,14 +21,17 @@ def initialize(project):
     project.depends_on("requests", ">=2.31,<3")
     project.build_depends_on("pytest", "==9.2.0")
 
+# Compile-check the existing part3 source files before packaging.
 @task("compile_sources")
 def compile_existing_source():
     compile_service("part3")
 
+# Run the reports service pytest cases and write the results to the build target.
 @task("run_unit_tests")
 def run_pytest(project):
     test_service("part3", "reports", Path(project.expand_path("$dir_target")))
 
+# Package the reports service together with the shared runtime into a build archive.
 @task("package")
 def archive_service(project):
     package_service("part3", "reports", "Charbel Faddoul", Path(project.expand_path("$dir_target")))
