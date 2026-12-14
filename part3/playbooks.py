@@ -7,6 +7,7 @@ STATES = ('Pending', 'In Progress', 'Completed')
 
 
 class PlaybookService:
+    # Return a playbook with its ordered actions and each action's status history.
     def detail(self, playbook_id):
         record = rt.fetch('playbooks', playbook_id)
         record['actions'] = rows('SELECT * FROM response_actions WHERE playbook_id=? ORDER BY step_number', (playbook_id,))
@@ -20,15 +21,18 @@ class PlaybookService:
             action['history'] = by_action.get(action['id'], [])
         return record
 
+    # Append a snapshot of an action's current status and assignee to its history.
     def history(self, action_id):
         action = rt.fetch('response_actions', action_id)
         insert('action_history', {'action_id': action_id, 'status': action['status'],
             'assigned_user_id': action['assigned_user_id'], 'changed_by': g.user['id'], 'timestamp': rt.now()})
 
 
+# Register all playbook routes (recommendations, create, list, detail, add action, action status, delete).
 def register(app, prefix):
     service, base = PlaybookService(), prefix + '/playbooks'
 
+    # GET: suggest playbooks matching the incident's category, exact severity first, for human review.
     @app.get(base + '/recommendations/<int:incident_id>')
     @rt.protected(rt.ADMIN, rt.ANALYST, rt.AUDITOR)
     def playbooks_recommendations(incident_id):
@@ -46,6 +50,7 @@ def register(app, prefix):
         return rt.ok({'incident_id': incident_id, 'recommendations': candidates,
                       'rule': 'Category match required; exact severity ranked first. Human review required.'})
 
+    # POST: create a playbook (Administrator only).
     @app.post(base)
     @rt.protected(rt.ADMIN)
     def playbooks_create():
@@ -58,16 +63,19 @@ def register(app, prefix):
             record_id = insert('playbooks', dict(data, created_by=g.user['id'], creation_date=rt.now()))
         return rt.ok(service.detail(record_id), 201)
 
+    # GET: list all playbooks.
     @app.get(base)
     @rt.protected(rt.ADMIN, rt.ANALYST, rt.AUDITOR)
     def playbooks_list():
         return rt.ok(rows('SELECT * FROM playbooks ORDER BY id'))
 
+    # GET: return one playbook with its actions and history.
     @app.get(base + '/<int:playbook_id>')
     @rt.protected(rt.ADMIN, rt.ANALYST, rt.AUDITOR)
     def playbooks_detail(playbook_id):
         return rt.ok(service.detail(playbook_id))
 
+    # POST: append a Pending step whose number is higher than every existing step.
     @app.post(base + '/<int:playbook_id>/actions')
     @rt.protected(rt.ADMIN, rt.ANALYST)
     def playbooks_add_action(playbook_id):
@@ -89,6 +97,7 @@ def register(app, prefix):
             service.history(action_id)
         return rt.ok(rt.fetch('response_actions', action_id), 201)
 
+    # PUT: move an action Pending -> In Progress -> Completed with ordering, assignee and immutability checks.
     @app.put(prefix + '/actions/<int:action_id>/status')
     @rt.protected(rt.ADMIN, rt.ANALYST)
     def playbooks_action_status(action_id):
@@ -125,6 +134,7 @@ def register(app, prefix):
             service.history(action_id)
         return rt.ok(rt.fetch('response_actions', action_id))
 
+    # DELETE: remove a playbook and cascade-delete its actions and history (Administrator only).
     @app.delete(base + '/<int:playbook_id>')
     @rt.protected(rt.ADMIN)
     def playbooks_delete(playbook_id):
